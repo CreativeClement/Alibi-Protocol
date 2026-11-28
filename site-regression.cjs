@@ -8,7 +8,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.
 const b=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||'chrome',headless:true});
 try{
 const p=await b.newPage({viewport:{width:390,height:844}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
-await p.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+await p.route('**/*',r=>r.request().url().endsWith('/leaflet.js')?r.abort():r.request().url().startsWith(origin)?r.continue():r.abort());
 await p.goto(origin);await p.waitForTimeout(150);
 assert.equal(await p.locator('.fu').evaluateAll(es=>es.filter(e=>getComputedStyle(e).opacity==='0').length),0);
 await p.locator('#menuBtn').click();assert.ok(await p.locator('#mobMenu').evaluate(e=>e.classList.contains('on')));
@@ -23,6 +23,8 @@ await p.evaluate(async()=>{activeAudioBlob=new Blob(['evidence-content'],{type:'
 const id=await p.evaluate(()=>getVaultEntries()[0].id);
 assert.equal(await p.evaluate(async id=>(await AlibiEvidence.get(id))[0].blob.text(),id),'evidence-content');
 await p.reload();assert.equal(await p.evaluate(async id=>(await AlibiEvidence.get(id))[0].blob.text(),id),'evidence-content');
+await p.evaluate(async()=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('alibi-evidence',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').put([{name:'legacy',blob:new Blob(['legacy-recording'],{type:'audio/webm'})}],'legacy-compat');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();});
+assert.equal(await p.evaluate(async()=>(await AlibiEvidence.get('legacy-compat'))[0].blob.text()),'legacy-recording');
 await p.evaluate(()=>{document.getElementById('legal-gate').remove();switchTab('vault');});
 assert.ok(await p.getByRole('button',{name:'MEDIA',exact:true}).isVisible());
 await p.evaluate(async()=>{activeAudioBlob=new Blob(['failed']);const original=AlibiEvidence.put;AlibiEvidence.put=async()=>{throw Error('Quota exceeded')};await saveToVault('A'.repeat(64),'audio/webm');AlibiEvidence.put=original;});

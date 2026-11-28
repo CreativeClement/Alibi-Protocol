@@ -12,11 +12,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="/leaflet.css"/>
+<script src="/leaflet.js"></script>
 <script src="/evidence-store.js"></script>
+<script src="/evidence-zip.js"></script>
 <script src="/phone-recorder.js"></script>
-<script>window.L||document.write('<scr'+'ipt src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/scr'+'ipt>')
+<script>
 // ════════════════════════════════════════════════════════
 // SPLASH SCREEN
 // ════════════════════════════════════════════════════════
@@ -1447,6 +1448,9 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
 .referral-tier-name{font-size:12px;color:rgba(255,255,255,.7);}
 .referral-tier-reward{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:900;color:var(--green);}
 
+
+/* Keep the driving view focused; uncalibrated experimental scoring is not evidence. */
+.earn-hud,.drivesafe-section{display:none!important}.coord-bar{overflow-wrap:anywhere;line-height:1.5}.result-item{min-height:48px}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1701,21 +1705,21 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
     </div>
     <div class="mount-step">
       <div class="mount-step-num">2</div>
-      <div class="mount-step-txt"><strong>Front camera → cab (optional).</strong> Rotated sideways captures both road and interior simultaneously on some mounts.</div>
+      <div class="mount-step-txt"><strong>Check picture and sound.</strong> Run the phone test before relying on a recording. The app uses one road-facing camera stream.</div>
     </div>
     <div class="mount-step">
       <div class="mount-step-num">3</div>
-      <div class="mount-step-txt"><strong>App stays open while you drive.</strong> The drive-to-earn feature keeps the screen active and earns $ALIBI tokens while buffering.</div>
+      <div class="mount-step-txt"><strong>App stays open while you drive.</strong> Keep the app visible and your screen unlocked. Calls, screen locks, and app switching can interrupt capture.</div>
     </div>
   </div>
   <div class="mount-why">
     <div class="mount-why-title">WHY THIS MATTERS</div>
     <div class="mount-why-list">
-      ✓ Proves you weren't speeding before the stop<br>
-      ✓ Proves no erratic driving or lane violations<br>
-      ✓ Captures last 5 min before the encounter<br>
-      ✓ GPS speed + heading logged every second<br>
-      ✓ Officer's claims vs. your recorded reality
+      ✓ Save road video and available audio<br>
+      ✓ Preserve available GPS context<br>
+      ✓ Retain recent complete clips<br>
+      ✓ Export files and per-file hashes<br>
+      ✓ Keep an external backup of important recordings
     </div>
   </div>
   <button type="button" class="mount-got-it" onclick="dismissMountGuide()">GOT IT — START BUFFERING</button>
@@ -1842,9 +1846,9 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
 <!-- ══════════════════════════════════════════════════════ -->
 <div class="screen" id="screen-vault">
   <div class="scroll-page">
-    <div class="page-title">🔐 IMMUTABLE VAULT</div>
+    <div class="page-title">🔐 EVIDENCE VAULT</div>
     <div class="vault-stats">
-      <div class="stat-item"><div class="stat-val" id="vault-count">0</div><div class="stat-lbl">RECORDINGS</div></div>
+      <div class="stat-item"><div class="stat-val" id="vault-count">0</div><div class="stat-lbl">SESSIONS</div></div>
       <div class="stat-div"></div>
       <div class="stat-item"><div class="stat-val" id="vault-hashed">0%</div><div class="stat-lbl">HASHED</div></div>
       <div class="stat-div"></div>
@@ -2650,6 +2654,7 @@ if(navigator.geolocation){
     if(navigating && route) {
       // Always advance step check
       advanceTurn();
+      if(route && navigating){
       // Live distance to current step waypoint → update turn-dist header in real time
       const curStep = route.steps[stepIdx];
       if(curStep) {
@@ -2664,7 +2669,7 @@ if(navigator.geolocation){
           document.getElementById('ntp-arrow').textContent = getArrow(nextStep.maneuver);
           const _ntpTxt = 'THEN ' + (nextStep.instruction||'CONTINUE').toUpperCase();
           const _ntpEl = document.getElementById('ntp-text');
-          if(_ntpEl.textContent !== _ntpTxt){ _ntpEl.innerHTML=`<span class="nav-step-typewriter">${_ntpTxt}</span>`; }
+          if(_ntpEl.textContent !== _ntpTxt){ _ntpEl.textContent=_ntpTxt; }
           ntp.style.display='flex';
         } else { ntp.style.display='none'; }
       }
@@ -2693,6 +2698,7 @@ if(navigator.geolocation){
       }
       // Pan map to keep user centered while navigating
       map.panTo([loc.lat,loc.lng]);
+      }
     } else if(!navigating && map) {
       map.panTo([loc.lat,loc.lng]);
     }
@@ -2724,20 +2730,20 @@ if(navigator.geolocation){
     if(emInterval) document.getElementById('em-gps').textContent = '📍 '+loc.lat.toFixed(6)+', '+loc.lng.toFixed(6);
     // ── Push to GPS track (rolling 5-min window) ──
     const now = Date.now();
-    gpsTrack.push({lat:loc.lat,lng:loc.lng,speed:Math.round(speedMph*10)/10,heading:Math.round(loc.heading||0),alt:p.coords.altitude?Math.round(p.coords.altitude):null,acc:Math.round(loc.acc||0),ts:now});
+    const point={lat:loc.lat,lng:loc.lng,speed:Number.isFinite(loc.speed)?Math.round(loc.speed*22.3694)/10:null,heading:loc.heading,alt:Number.isFinite(p.coords.altitude)?p.coords.altitude:null,acc:loc.acc,ts:loc.ts};
+    gpsTrack.push(point);if(encounterActive)encounterGPSTrack.push(point);
     const cutoff = now - (BUFFER_SECS * 1000);
     while(gpsTrack.length > 0 && gpsTrack[0].ts < cutoff) gpsTrack.shift();
-  },()=>{},{enableHighAccuracy:true,maximumAge:1500,timeout:8000});
+  },()=>{const speed=document.getElementById('speed-val');if(speed)speed.textContent='—';toast('GPS interrupted — route and speed may be out of date.','warn',5000);},{enableHighAccuracy:true,maximumAge:1500,timeout:8000});
 }
 
 function buildLoc(p){
-  return {lat:p.coords.latitude,lng:p.coords.longitude,speed:p.coords.speed||0,heading:p.coords.heading||0,acc:p.coords.accuracy||10};
+  return {lat:p.coords.latitude,lng:p.coords.longitude,speed:Number.isFinite(p.coords.speed)&&p.coords.speed>=0?p.coords.speed:null,heading:Number.isFinite(p.coords.heading)?p.coords.heading:null,acc:Number.isFinite(p.coords.accuracy)?p.coords.accuracy:null,ts:Number.isFinite(p.timestamp)?p.timestamp:Date.now()};
 }
 
 async function detectState(lat,lng){
   try{
-    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`,{headers:{'User-Agent':'AlibiProtocol/3.0'}});
-    const d = await r.json();
+    const d = await timedJSON(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`);
     const stateName = d?.address?.state;
     if(!stateName) return;
     const abbr = STATE_NAMES[stateName];
@@ -2777,6 +2783,7 @@ function updateStateUI(abbr){
 // ════════════════════════════════════════════════════════
 // DASHCAM ENGINE — rolling 5-min buffer
 // ════════════════════════════════════════════════════════
+let encounterGPSTrack=[];
 let phoneCapture=null, captureFiles=[], dashcamStarting=null, captureGeneration=0, recoveryKeys=[];
 let recordingInterrupted=false;
 function recordingState(state){
@@ -3056,43 +3063,55 @@ if(searchInput){
 }
 
 function clearSearch(){
+  searchGeneration++;searchAbort?.abort();
   searchInput.value='';searchClear.style.display='none';
   resultsBox.style.display='none';resultsBox.innerHTML='';quickRow.style.display='flex';
 }
 
+let searchGeneration=0, routeGeneration=0, searchAbort=null, routeAbort=null;
+async function timedJSON(url,signal,timeout=12000){
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),timeout),cancel=()=>abort.abort();
+  if(signal){if(signal.aborted)abort.abort();else signal.addEventListener('abort',cancel,{once:true});}
+  try{const response=await fetch(url,{signal:abort.signal});if(!response.ok)throw Error('Service returned '+response.status);return await response.json();}
+  finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
+}
 async function doSearch(q){
-  if(!q.trim()) return;
-  searchInput.value=q;searchClear.style.display='block';quickRow.style.display='none';
-  resultsBox.style.display='block';
-  resultsBox.innerHTML='<div style="padding:14px;color:var(--t3);text-align:center">Searching...</div>';
+  q=String(q||'').trim();if(!q)return;
+  const generation=++searchGeneration;searchAbort?.abort();searchAbort=new AbortController();
+  searchInput.value=q;searchClear.style.display='block';quickRow.style.display='none';resultsBox.style.display='block';resultsBox.textContent='Searching...';
   try{
-    const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=5&countrycodes=us`,{headers:{'User-Agent':'AlibiProtocol/3.0'}});
-    const data = await r.json();
-    if(!data.length){resultsBox.innerHTML='<div style="padding:14px;color:var(--t3);text-align:center">No results found</div>';return}
-    resultsBox.innerHTML='';
-    data.forEach(item=>{
-      const d=document.createElement('div');d.className='result-item';
-      d.textContent=item.display_name;
-      d.onclick=()=>calcRoute(parseFloat(item.lat),parseFloat(item.lon));
-      resultsBox.appendChild(d);
-    });
-  }catch{resultsBox.innerHTML='<div style="padding:14px;color:var(--t3);text-align:center">Search failed</div>'}
+    const nearby=/near me/i.test(q)&&loc;
+    const bias=nearby?'&bounded=1&viewbox='+[loc.lng-.12,loc.lat+.12,loc.lng+.12,loc.lat-.12].join(','):'';
+    const query=q.replace(/near me/ig,'').trim();
+    const data=await timedJSON('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(query)+'&format=json&limit=5&countrycodes=us'+bias,searchAbort.signal);
+    if(generation!==searchGeneration)return;
+    if(!Array.isArray(data))throw Error('Invalid search response');resultsBox.replaceChildren();
+    if(!data.length){resultsBox.textContent='No results found. Try a street address or city.';return;}
+    for(const item of data){
+      const lat=Number(item.lat),lng=Number(item.lon);if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
+      const button=document.createElement('button');button.type='button';button.className='result-item';button.style.cssText='width:100%;text-align:left;color:inherit;font:inherit;background:transparent;border:0;border-bottom:1px solid var(--b);';button.textContent=item.display_name;
+      button.onclick=()=>{if(_synth)_synth.resume();calcRoute(lat,lng);};resultsBox.appendChild(button);
+    }
+  }catch(error){if(generation===searchGeneration)resultsBox.textContent='Search unavailable. Check your connection and try again.';}
 }
 
 async function calcRoute(dlat,dlon){
   if(!map){toast('Map unavailable — reload with a connection','warn');return;}
   if(!loc){toast('Waiting for GPS...','warn');return}
+  if(!Number.isFinite(dlat)||!Number.isFinite(dlon)||Math.abs(dlat)>90||Math.abs(dlon)>180){toast('Invalid destination','error');return;}
+  const generation=++routeGeneration;routeAbort?.abort();routeAbort=new AbortController();
   _destLat=dlat; _destLng=dlon; // save for re-routing
   _announcedKeys=new Set();     // reset voice announcements
   document.getElementById('route-loading').style.display='flex';
   if(document.getElementById('next-turn-preview')) document.getElementById('next-turn-preview').style.display='none';
   resultsBox.style.display='none';searchInput.blur();
   try{
-    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${loc.lng},${loc.lat};${dlon},${dlat}?overview=full&geometries=polyline&steps=true`);
-    const d = await r.json();
+    const d = await timedJSON(`https://router.project-osrm.org/route/v1/driving/${loc.lng},${loc.lat};${dlon},${dlat}?overview=full&geometries=geojson&steps=true`,routeAbort.signal);
+    if(generation!==routeGeneration)return;
     if(d.code!=='Ok'||!d.routes?.length){toast('Could not calculate route','error');return}
     const osrm = d.routes[0];
-    const coords = decodePolyline(osrm.geometry);
+    const coords = osrm.geometry?.coordinates?.map(c=>[c[1],c[0]]);
+    if(!coords?.length)throw Error('Route has no geometry');
     const steps = [];
     for(const leg of osrm.legs) for(const s of leg.steps){
       steps.push({
@@ -3102,6 +3121,7 @@ async function calcRoute(dlat,dlon){
         lat:s.maneuver.location[1],lng:s.maneuver.location[0]
       });
     }
+    if(!steps.length)throw Error('Route has no instructions');
     route={coords,steps,totalDist:osrm.distance,totalDur:osrm.duration};
     stepIdx=0;navigating=true;
     if(routeShadow) map.removeLayer(routeShadow);
@@ -3114,14 +3134,15 @@ async function calcRoute(dlat,dlon){
     map.fitBounds(L.polyline(coords).getBounds(),{padding:[100,50]});
     document.getElementById('search-wrap').style.display='none';
     document.getElementById('turn-header').style.display='flex';
-    document.getElementById('hud').classList.add('nav-active');
+    document.getElementById('speed-hud').classList.add('nav-active');
     updateTurn();
     document.getElementById('nav-action').innerHTML='<div class="nav-actions"><div class="cancel-btn" onclick="cancelNav()">✕ END ROUTE</div><div class="shield-btn" onclick="startEmergency()">⚖️ SHIELD</div></div>';
-  }catch{toast('Network error — could not route','error')}
-  finally{document.getElementById('route-loading').style.display='none'}
+  }catch(error){if(generation===routeGeneration)toast('Route unavailable. Your existing route is kept; retry with a connection.','error',6000);}
+  finally{if(generation===routeGeneration)document.getElementById('route-loading').style.display='none';}
 }
 
 function cancelNav(){
+  routeGeneration++;routeAbort?.abort();document.getElementById('route-loading').style.display='none';
   navigating=false;route=null;stepIdx=0;
   _destLat=null;_destLng=null;_offRouteCount=0;_announcedKeys=new Set();
   if(_synth) _synth.cancel();
@@ -3130,9 +3151,10 @@ function cancelNav(){
   if(destMarker)map.removeLayer(destMarker);
   document.getElementById('search-wrap').style.display='';
   document.getElementById('turn-header').classList.remove('show');
+  document.getElementById('turn-header').style.display='none';
   if(document.getElementById('next-turn-preview')) document.getElementById('next-turn-preview').style.display='none';
   if(document.getElementById('reroute-pill')) document.getElementById('reroute-pill').style.display='none';
-  document.getElementById('hud').classList.remove('nav-active');
+  document.getElementById('speed-hud').classList.remove('nav-active');
   document.getElementById('nav-action').innerHTML='<div class="dc-hero-row"><div class="dc-hero-main"><button type="button" class="dc-hero-btn '+(dashcamActive?'dc-on':'dc-off')+'" id="dc-hero-btn" onclick="toggleDashcam()"><span>'+(dashcamActive?'🔴':'📹')+'</span><span id="dc-hero-txt">'+(dashcamActive?'RECORDING · '+_dcBufLabel():'START DASHCAM')+'</span></button></div><div class="dc-shield-pill" onclick="startEmergency()">⚖️ SHIELD</div></div>';
   if(loc) map.setView([loc.lat,loc.lng],16);
 }
@@ -3140,6 +3162,7 @@ function cancelNav(){
 function advanceTurn(){
   if(!route||!loc) return;
   const cur = route.steps[stepIdx];
+  if(!cur)return;
   const distToCur = haversine(loc.lat,loc.lng,cur.lat,cur.lng);
   // Advance when within 40m of current step waypoint AND moving away from it
   if(distToCur < 40 && stepIdx < route.steps.length-1){
@@ -3174,6 +3197,8 @@ function updateTurn(){
 // HAZARD REPORTS
 // ════════════════════════════════════════════════════════
 function report(type){
+  if(!['Police','Crash','Hazard','Trap'].includes(type))return;
+  if(!map){toast('Map unavailable — report not saved','warn');return;}
   const now = Date.now();
   if(now-lastReport<30000){toast('Wait 30 seconds between reports','warn');return}
   if(!loc){toast('No GPS signal','warn');return}
@@ -3200,7 +3225,7 @@ function report(type){
   const bonus = reward * (tier.mult - 1);
   if(bonus > 0){ earned += bonus; dailyEarnTotal += bonus; }
   _tickEarnDisplay(earned);
-  toast(`+${(reward+bonus).toFixed(2)} $ALIBI · ${type} reported${bonus>0?' · '+tier.name+' bonus':''}`,'success');
+  toast(type+' marked on this device only. Shared alerts are not connected.','success',6000);
   if(typeof trackHazardReport === 'function') trackHazardReport();
 }
 
@@ -3251,7 +3276,7 @@ async function startEmergency(){
     if(phoneCapture?.running)await phoneCapture.flush(true);
     if(generation!==emergencyGeneration)return;
     preBufferGPS=[...gpsTrack];preBufferMotion=[...motionTrack];preBufferBrakeEvents=[...brakeEvents];
-    preBufferVideoChunks=[...dashcamChunks];encounterVideoChunks=[];dashcamChunks=[];encounterActive=true;
+    preBufferVideoChunks=[...dashcamChunks];encounterVideoChunks=[];encounterGPSTrack=[];dashcamChunks=[];encounterActive=true;
     document.getElementById('em-hash').textContent='SESSION ACTIVE — HASHED WHEN SAVED';
     const audio=!!dashcamStream?.getAudioTracks().some(t=>t.readyState==='live');
     document.getElementById('rec-text').textContent=phoneCapture?.running?(audio?'RECORDING · ROAD VIDEO + AUDIO':'RECORDING · ROAD VIDEO ONLY — NO AUDIO'):'CAMERA UNAVAILABLE — TIMER + GPS ONLY';
@@ -3275,7 +3300,7 @@ async function endEmergency(){
     if(phoneCapture?.running)await phoneCapture.flush(true);
     if(!encounterActive){preBufferGPS=[...gpsTrack];preBufferMotion=[...motionTrack];preBufferBrakeEvents=[...brakeEvents];preBufferVideoChunks=[...dashcamChunks];encounterVideoChunks=[];}
     encounterActive=false;
-    captureFiles=[...preBufferVideoChunks,...encounterVideoChunks].map(c=>({name:c.name,blob:c.blob,started:c.started,ended:c.ended,durationMs:c.durationMs}));
+    captureFiles=[...preBufferVideoChunks,...encounterVideoChunks].map(c=>({name:c.name,blob:c.blob,started:c.started,ended:c.ended,durationMs:c.durationMs,bufferKey:c.key}));
     activeAudioBlob=null;
     await saveToVault(null,captureFiles[0]?.blob.type||'none');
     encounterActive=false;encounterVideoChunks=[];preBufferVideoChunks=[];captureFiles=[];
@@ -3345,7 +3370,7 @@ function setVaultEntries(entries){
 async function saveToVault(hash, mimeType){
   const entries = getVaultEntries();
   // Speed stats from pre-buffer GPS track
-  const speeds = preBufferGPS.map(p=>p.speed).filter(s=>s>0);
+  const speeds = [...preBufferGPS,...encounterGPSTrack].map(p=>p.speed).filter(s=>Number.isFinite(s)&&s>=0);
   const maxSpeed = speeds.length ? Math.max(...speeds) : 0;
   const avgSpeed = speeds.length ? speeds.reduce((a,b)=>a+b,0)/speeds.length : 0;
   // Motion stats from pre-buffer accelerometer
@@ -3359,11 +3384,13 @@ async function saveToVault(hash, mimeType){
     hash: hash,
     state: detectedState || 'UNKNOWN',
     gps: loc ? {lat:loc.lat,lng:loc.lng} : null,
-    preBufferSecs: preBufferGPS.length,
+    preBufferSecs: preBufferGPS.length>1?Math.round((preBufferGPS.at(-1).ts-preBufferGPS[0].ts)/1000):0,
+    gpsPointCount: preBufferGPS.length+encounterGPSTrack.length,
     preBufferVideoSecs: Math.round(preBufferVideoChunks.reduce((n,c)=>n+(c.durationMs||0),0)/1000),
-    maxSpeedMph: Math.round(maxSpeed*10)/10,
-    avgSpeedMph: Math.round(avgSpeed*10)/10,
-    gpsTrack: preBufferGPS.slice(),       // Retain all available pre-encounter points
+    maxSpeedMph: speeds.length?Math.round(maxSpeed*10)/10:null,
+    avgSpeedMph: speeds.length?Math.round(avgSpeed*10)/10:null,
+    gpsTrack: [...preBufferGPS,...encounterGPSTrack],
+    encounterGPS: encounterGPSTrack.slice(),       // Retain all available pre-encounter points
     peakGForce: Math.round(peakGForce*100)/100,
     avgGForce:  Math.round(avgGForce*100)/100,
     brakeEvents: preBufferBrakeEvents,        // all flagged hard-motion events
@@ -3376,7 +3403,7 @@ async function saveToVault(hash, mimeType){
   entry.media=[];
   if(files.length){
     try{
-      for(const file of files) entry.media.push({name:file.name,mimeType:file.blob.type,bytes:file.blob.size,startedAt:file.started?new Date(file.started).toISOString():null,endedAt:file.ended?new Date(file.ended).toISOString():null,durationMs:file.durationMs||null,sha256:await sha256(file.blob)});
+      for(const file of files) entry.media.push({name:file.name,mimeType:file.blob.type,bytes:file.blob.size,startedAt:file.started?new Date(file.started).toISOString():null,endedAt:file.ended?new Date(file.ended).toISOString():null,durationMs:file.durationMs||null,bufferKey:file.bufferKey||null,sha256:await sha256(file.blob)});
       await AlibiEvidence.put(entry.id,files);
       entry.mediaStored=true;
     }catch(error){entry.mediaStored=false;toast('Media storage failed. Keep this tab open and download your recordings.','error',10000);}
@@ -3396,9 +3423,7 @@ function renderVault(){
     ? Math.round(hashed/entries.length*100)+'%' : '0%';
 
   const totalSec = entries.reduce((a,e)=>a+(e.duration||0),0);
-  document.getElementById('vault-dur').textContent = totalSec < 3600
-    ? Math.floor(totalSec/60)+'m'
-    : Math.floor(totalSec/3600)+'h '+Math.floor((totalSec%3600)/60)+'m';
+  document.getElementById('vault-dur').textContent = fmtDur(totalSec);
 
   if(!entries.length){
     list.innerHTML=`
@@ -3425,7 +3450,7 @@ function renderVault(){
           <span>Primary hash: ${shortHash}</span>
           ${e.solanaTx
             ? '<a href="https://solscan.io/tx/'+e.solanaTx+'" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:9px;font-family:\'JetBrains Mono\',monospace;font-weight:700;text-decoration:none;border:1px solid rgba(0,229,255,.3);border-radius:6px;padding:2px 7px;white-space:nowrap">VIEW ON SOLSCAN &#8599;</a>'
-            : '<span style="color:rgba(255,255,255,.2);font-size:9px;font-family:\'JetBrains Mono\',monospace;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2px 7px">HASH SEALED &middot; LOCAL</span>'
+            : '<span style="color:rgba(255,255,255,.2);font-size:9px;font-family:\'JetBrains Mono\',monospace;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2px 7px">ON THIS BROWSER</span>'
           }
         </div>
         <div style="color:rgba(255,255,255,.6);font-size:13px;line-height:1.5">
@@ -3433,7 +3458,7 @@ function renderVault(){
         </div>
         ${(e.preBufferSecs > 0 || e.preBufferVideoSecs > 0) ? `
         <div style="margin-top:8px;background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.2);border-radius:10px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(0,229,255,.8);line-height:1.8">
-          📹 ${e.preBufferVideoSecs||0}s video · 📡 ${e.preBufferSecs||0}s GPS · 📳 ${e.motionPoints||0} motion pts<br>
+          📹 ${Math.round((e.media||[]).reduce((n,f)=>n+(f.durationMs||0),0)/1000)}s video · 📡 ${e.gpsPointCount||e.gpsTrack?.length||0} GPS points · 📳 ${e.motionPoints||0} motion pts<br>
           Speed: <strong style="color:#fff">${e.maxSpeedMph||0} mph max</strong> · <strong style="color:#fff">${e.avgSpeedMph||0} mph avg</strong>${e.peakGForce ? ` · Peak G: <strong style="color:#fff">${e.peakGForce}g</strong>` : ''}${(e.brakeEvents&&e.brakeEvents.length) ? ` · <strong style="color:var(--amber)">${e.brakeEvents.length} motion event${e.brakeEvents.length>1?'s':''}</strong>` : ''}
         </div>` : ''}
         <div class="incident-footer">
@@ -3451,24 +3476,37 @@ function renderVault(){
 
 async function deleteEntry(id){
   if(!confirm('Delete this incident and its saved media from this device? Export a backup first.'))return;
-  try{await AlibiEvidence.remove(id);}catch(error){toast('Delete failed — please retry','error');return;}
+  try{const entry=getVaultEntries().find(e=>e.id===id);await AlibiEvidence.remove(id);for(const f of entry?.media||[]){if(f.bufferKey){await AlibiEvidence.remove(f.bufferKey);localStorage.setItem('alibi_recording_recovery',JSON.stringify(recoveryIndex().filter(x=>x.key!==f.bufferKey)));}}}catch(error){toast('Delete failed — please retry','error');return;}
   const entries = getVaultEntries().filter(e=>e.id!==id);
   setVaultEntries(entries);
   renderVault();
   toast('Incident removed from vault','');
 }
 
+const exportingIncidents=new Set();
 async function downloadMedia(id){
+  if(exportingIncidents.has(id)){toast('This evidence archive is being prepared.','warn');return;}
+  exportingIncidents.add(id);
   try{
-    const files=await AlibiEvidence.get(id);
-    if(!files || !files.length){toast('Media unavailable on this browser. Check your exported backup.','warn');return;}
-    for(const file of files){
-      const url=URL.createObjectURL(file.blob), a=document.createElement('a');
+    const entry=getVaultEntries().find(e=>e.id===id),files=await AlibiEvidence.get(id);
+    if(!entry || !files?.length){toast('Media unavailable on this browser. Check your exported backup.','warn');return;}
+    if(!window.fflate)throw Error('Archive utility unavailable');
+    toast('Preparing one evidence ZIP. Keep this tab open.','',5000);
+    const archive={},manifest=[];
+    for(let index=0;index<files.length;index++){
+      const file=files[index],bytes=new Uint8Array(await file.blob.arrayBuffer());
+      const digest=await sha256(file.blob),stored=(entry.media||[]).find(m=>m.name===file.name)?.sha256;
+      if(/^[A-Fa-f0-9]{64}$/.test(stored||'') && stored.toUpperCase()!==digest.toUpperCase())throw Error('Integrity check failed');
       const ext=file.blob.type.includes('mp4')?(file.blob.type.startsWith('audio')?'m4a':'mp4'):file.blob.type.includes('ogg')?'ogg':'webm';
-      a.href=url;a.download='alibi-'+id+'-'+file.name+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      const name=String(index+1).padStart(3,'0')+'-'+String(file.name||'recording').replace(/[^a-zA-Z0-9_-]/g,'_')+'.'+ext;
+      archive[name]=bytes;manifest.push({filename:name,bytes:bytes.length,mimeType:file.blob.type,sha256:digest});
     }
-    toast('Media downloads requested. Your browser may ask to allow multiple files.','success',7000);
-  }catch(error){toast('Could not read saved media. Please retry.','error');}
+    archive['evidence.json']=fflate.strToU8(JSON.stringify({format:'alibi-evidence-archive-v1',exportedAt:new Date().toISOString(),incident:entry,files:manifest,note:'Keep original files and metadata together. Hashes check file integrity, not authenticity or legal admissibility.'},null,2));
+    const blob=new Blob([fflate.zipSync(archive,{level:0})],{type:'application/zip'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='alibi-evidence-'+id+'.zip';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast('Evidence ZIP download requested. Check your browser downloads or Files app.','success',7000);
+  }catch(error){toast(error.message==='Integrity check failed'?'File integrity check failed. Keep this browser open and preserve your existing backups.':'Could not export the archive. Your saved files remain on this browser.','error',10000);}
+  finally{exportingIncidents.delete(id);}
 }
 function downloadPackage(id){
   const entry = getVaultEntries().find(e=>e.id===id);
@@ -3495,18 +3533,18 @@ function downloadPackage(id){
     dashcam_evidence: {
       pre_encounter_buffer_seconds: entry.preBufferSecs || 0,
       pre_encounter_video_seconds: entry.preBufferVideoSecs || 0,
-      description: 'Available sensor samples before the encounter. Estimates may be incomplete or inaccurate; they do not establish legal proof by themselves.',
+      description: 'Available sensor samples before and during the session. Estimates may be incomplete or inaccurate; they do not establish legal proof by themselves.',
 
       // Speed
       speed_analysis: {
-        max_speed_mph: entry.maxSpeedMph || 0,
-        avg_speed_mph: entry.avgSpeedMph || 0,
+        max_speed_mph: entry.maxSpeedMph ?? null,
+        avg_speed_mph: entry.avgSpeedMph ?? null,
         note: 'Derived from GPS Geolocation API (coords.speed). Each GPS point is timestamped and cross-referenceable.'
       },
 
       // GPS Track — precise path, speed, heading, altitude every ~1 second
       gps_track: entry.gpsTrack || [],
-      gps_track_schema: 'Each point: { lat (°), lng (°), speed (mph), heading (°), alt (meters|null), acc (meters), ts (unix ms) }. Contains the pre-encounter samples retained in this incident. Sampling frequency and duration vary by device.',
+      gps_track_schema: 'Each point: { lat (°), lng (°), speed (mph), heading (°), alt (meters|null), acc (meters), ts (unix ms) }. Contains the samples retained before and during this session. Sampling frequency and duration vary by device.',
 
       // Motion / Accelerometer
       motion_telemetry: {
@@ -3543,15 +3581,15 @@ function downloadPackage(id){
   const a = document.createElement('a');
   a.href = url;
   a.download = `alibi-evidence-${entry.id}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
   toast('Evidence package downloaded','success');
 }
 
 function forwardToCounsel(id){
   const entry = getVaultEntries().find(e=>e.id===id);
   if(!entry) return;
-  const body = `ALIBI PROTOCOL — EVIDENCE SUMMARY\n\nIncident ID: ${entry.id}\nDate: ${entry.date}\nDuration: ${fmtDur(entry.duration)}\nState: ${entry.state}\nSHA-256 Hash: ${entry.hash}\nGPS: ${entry.gps ? entry.gps.lat.toFixed(6)+', '+entry.gps.lng.toFixed(6) : 'N/A'}\n\nAudio recording hashed and preserved.\nFull evidence package available via Alibi Protocol app.\n\n---\nAlibi Protocol | alibiprotocol.com`;
+  const body = `ALIBI PROTOCOL — EVIDENCE SUMMARY\n\nIncident ID: ${entry.id}\nDate: ${entry.date}\nDuration: ${fmtDur(entry.duration)}\nState: ${entry.state}\nSHA-256 Hash: ${entry.hash}\nGPS: ${entry.gps ? entry.gps.lat.toFixed(6)+', '+entry.gps.lng.toFixed(6) : 'N/A'}\n\nExport the media and JSON package from Vault and attach them separately. This email contains a summary only.\nFull evidence package available via Alibi Protocol app.\n\n---\nAlibi Protocol | alibiprotocol.com`;
   const subject = 'Alibi Protocol Evidence Package — '+entry.id;
   const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   window.open(mailto,'_blank');
@@ -3606,10 +3644,11 @@ function copyScript(i){
 // HELPERS
 // ════════════════════════════════════════════════════════
 function updateCoord(){
-  if(loc) document.getElementById('coord-bar').textContent='📍 '+loc.lat.toFixed(4)+'°N · '+Math.abs(loc.lng).toFixed(4)+'°W';
+  if(loc) document.getElementById('coord-bar').textContent='📍 '+Math.abs(loc.lat).toFixed(4)+'°'+(loc.lat>=0?'N':'S')+' · '+Math.abs(loc.lng).toFixed(4)+'°'+(loc.lng>=0?'E':'W')+(Number.isFinite(loc.acc)?' · ±'+Math.round(loc.acc)+'m':'');
 }
+setInterval(()=>{if(loc && Date.now()-loc.ts>15000){const el=document.getElementById('speed-val');if(el)el.textContent='—';}},3000);
 function updateSpeed(){
-  if(loc) document.getElementById('speed-val').textContent=Math.round((loc.speed||0)*2.23694)||'—';
+  document.getElementById('speed-val').textContent=loc&&Number.isFinite(loc.speed)?String(Math.round(loc.speed*2.23694)):'—';
 }
 function getArrow(m){
   if(!m) return '↑';

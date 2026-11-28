@@ -13,7 +13,7 @@
 const el=id=>document.getElementById(id);let recorder,stream,clip,url,timer,finishing=false;
 let result={userAgent:navigator.userAgent,secureContext:isSecureContext,mediaRecorder:typeof MediaRecorder!=='undefined',testedAt:null,storage:false,playback:false};
 const status=text=>{el('status').textContent=text;};const show=()=>{el('details').textContent=JSON.stringify({...result,userConfirmedPictureAndSound:el('heard').checked},null,2);};
-function download(blob,name){const link=document.createElement('a'),u=URL.createObjectURL(blob);link.href=u;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+function download(blob,name){const link=document.createElement('a'),u=URL.createObjectURL(blob);link.href=u;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
 function playback(blob){clip=blob;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);el('playback').src=url;el('playback').hidden=false;el('download').disabled=false;}
 el('playback').onloadedmetadata=()=>{result.playback=el('playback').videoWidth>0;result.dimensions=[el('playback').videoWidth,el('playback').videoHeight];show();status('Clip saved and video metadata decoded. Press Play and verify picture and sound.');};
 el('playback').onerror=()=>{result.playback=false;show();status('This browser could not play the saved clip. Download the report and clip; this phone has not passed.');};

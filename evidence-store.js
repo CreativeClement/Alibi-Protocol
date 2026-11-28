@@ -24,8 +24,23 @@
     } finally { db.close(); }
   }
   root.AlibiEvidence = {
-    put: (id, files) => transact('readwrite', store => store.put(files, id)),
-    get: id => transact('readonly', store => store.get(id)),
+    // ArrayBuffers avoid Blob structured-clone failures in some WebKit builds.
+    // Convert before opening a transaction so awaits cannot deactivate it.
+    put: async (id, files) => {
+      const stored = await Promise.all(files.map(async file => {
+        const {blob, ...metadata} = file;
+        return {...metadata, bytes: await blob.arrayBuffer(), mimeType: blob.type};
+      }));
+      return transact('readwrite', store => store.put(stored, id));
+    },
+    get: async id => {
+      const files = await transact('readonly', store => store.get(id));
+      return files?.map(file => {
+        if (!(file.bytes instanceof ArrayBuffer)) return file; // Existing Blob records.
+        const {bytes, mimeType, ...metadata} = file;
+        return {...metadata, blob: new Blob([bytes], {type: mimeType})};
+      });
+    },
     remove: id => transact('readwrite', store => store.delete(id))
   };
 })(globalThis);

@@ -19,8 +19,10 @@
     "pwa"
   ],
   "scripts": {
-    "test": "node recorder-contract.cjs && node api-regression.cjs && node site-regression.cjs && node phone-regression.cjs",
-    "test:landing": "node landing-regression.cjs"
+    "test": "node recorder-contract.cjs && node api-regression.cjs && node site-regression.cjs && node phone-regression.cjs && node navigation-regression.cjs && node landing-regression.cjs",
+    "test:landing": "node landing-regression.cjs",
+    "test:journeys": "node navigation-regression.cjs",
+    "test:webkit": "node -e \"process.env.TEST_ENGINE='webkit';require('./navigation-regression.cjs')\""
   },
   "devDependencies": {
     "playwright": "1.65.1"

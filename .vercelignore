@@ -42,3 +42,5 @@ phone-regression.cjs
 recorder-contract.cjs
 
 landing-regression.cjs
+
+navigation-regression.cjs

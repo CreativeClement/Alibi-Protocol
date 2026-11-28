@@ -461,6 +461,8 @@ nav{background:rgba(2,2,4,.96);gap:24px}.nav-links{gap:24px}.nav-links a{letter-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.red-flash,.blue-flash{opacity:.65}.white-flash{opacity:.08}.phone-slide.on{opacity:1}}
 
 .phone-island{width:90px;height:26px;top:12px}.phone-status{padding:18px 17px 0;font-size:10px}.phone-status-signal{display:none}.phone-status-batt{width:20px}.step p{font-family:var(--f)}.effects-row button{font-size:11px}.effects-row button:disabled{opacity:.8;cursor:default}
+
+.app-preview-shell{width:min(100%,300px);margin:auto;background:#080a0d;border:1px solid #31434e;border-radius:30px;padding:7px;box-shadow:0 0 70px rgba(0,229,255,.1),0 24px 70px #000;overflow:hidden}.app-preview-shell img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:23px;object-fit:contain;background:#0a0a0c}.preview-tabs{display:flex;gap:8px;justify-content:center;margin-top:20px}.preview-tabs button{border:1px solid var(--border2);color:var(--t2);background:#0a0c10;border-radius:100px;padding:11px 18px;min-height:44px;font:700 12px var(--f);cursor:pointer}.preview-tabs button[aria-pressed=true]{color:#00141a;background:var(--cyan);border-color:var(--cyan)}.preview-caption{line-height:1.7;margin-top:16px}.preview-description{font-size:12px;line-height:1.6;color:var(--t2);text-align:center;max-width:320px;margin:8px auto 0}
 </style>
 </head>
 <body>
@@ -503,103 +505,7 @@ nav{background:rgba(2,2,4,.96);gap:24px}.nav-links{gap:24px}.nav-links a{letter-
 <p class="hero-note">No wallet required · You control recording · Export your files</p>
 <div class="hero-facts"><div><strong>ROAD</strong><span>Dashcam + navigation</span></div><div><strong>SHIELD</strong><span>Recording + rights information</span></div><div><strong>VAULT</strong><span>Your media + metadata</span></div></div>
 <p class="recording-note">Keep the app visible and your phone unlocked while recording. Camera and microphone permissions are required for those features.</p>
-</div><div class="preview-column">    <div class="hero-phone-wrap" id="heroPhone">
-      <div class="phone-frame">
-        <div class="phone-screen">
-          <div class="phone-island"></div>
-          <div class="phone-status">
-            <span id="phoneClock">10:24</span>
-            <div class="phone-status-right">
-              <div class="phone-status-signal"><span></span><span></span><span></span><span></span></div>
-              <span style="font-size:11px;font-weight:700">5G</span>
-              <div class="phone-status-batt"><div class="phone-status-batt-fill"></div></div>
-            </div>
-          </div>
-          <div class="ai-scanner"></div>
-
-          <div class="phone-ui">
-
-            <!-- SLIDE 1 — NAVIGATE -->
-            <div class="phone-slide s-nav on" data-slide="0">
-              <div class="nav-topbar">
-                <div class="nav-mode"><span class="nav-live-dot"></span>NAVIGATION PREVIEW</div>
-                <div class="nav-speed">34 <span style="color:var(--t4);font-size:9px">MPH</span></div>
-              </div>
-              <div class="nav-map">
-                <div class="nav-map-grid"></div>
-                <div class="nav-route"></div>
-                <div class="nav-dot-me"></div>
-                <div class="nav-dot-hazard"></div>
-                <div style="position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:9px;color:rgba(0,255,135,.6);letter-spacing:.1em">ROUTE · 12.4 MI</div>
-                <div style="position:absolute;bottom:10px;right:12px;font-family:var(--mono);font-size:9px;color:rgba(255,51,51,.7);letter-spacing:.1em">⚠ COMMUNITY REPORT · UNVERIFIED</div>
-              </div>
-              <div class="nav-earn-card">
-                <div>
-                  <div class="nav-earn-label">ROAD RECORDING</div>
-                  <div class="nav-earn-amt">ON DEVICE</div>
-                </div>
-                <div class="nav-earn-rate">
-                  <div>CONTROL</div>
-                  <div><span>YOU START IT</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- SLIDE 2 — SHIELD -->
-            <div class="phone-slide s-shield" data-slide="1">
-              <div class="shield-alert">
-                <div class="shield-alert-dot"></div>
-                <div class="shield-alert-txt">LEGAL SHIELD — ACTIVE</div>
-              </div>
-              <div class="shield-title">Your Shield session.</div>
-              <div class="shield-sub">Road video · optional audio · GPS context</div>
-              <div class="shield-rec">
-                <div class="shield-rec-pill"><div class="lbl">VIDEO</div><div class="val">● VIDEO</div></div>
-                <div class="shield-rec-pill cyan"><div class="lbl">AUDIO</div><div class="val">● LIVE</div></div>
-                <div class="shield-rec-pill cyan"><div class="lbl">GPS</div><div class="val">LOCKED</div></div>
-              </div>
-              <div class="shield-script">
-                <div class="hdr">GENERAL RIGHTS REFERENCE</div>
-                <div class="txt">"I do not consent to any searches. Am I being detained, or am I free to go?"</div>
-              </div>
-              <div class="shield-timer-box">
-                <div class="shield-timer-lbl">STOP DURATION</div>
-                <div class="shield-timer-val" id="shieldTimer">04:22</div>
-                <div class="shield-timer-note">Session time · not a legal time limit</div>
-                <div class="shield-btn-row">
-                  <div class="shield-btn rec">● RECORDING</div>
-                  <div class="shield-btn law">RIGHTS INFO</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- SLIDE 3 — EVIDENCE -->
-            <div class="phone-slide s-evi" data-slide="2">
-              <div class="evi-badge">
-                <div class="evi-badge-dot"></div>
-                <div class="evi-badge-txt">EVIDENCE PACKAGED</div>
-              </div>
-              <div class="evi-title">Save the files. Keep your own backup.</div>
-              <div class="evi-stack">
-                <div class="evi-row"><div class="k">FILE</div><div class="v">road-clip-001.mp4</div></div>
-                <div class="evi-row"><div class="k">SHA-256 HASH</div><div class="v c">Per-file SHA-256 in export</div></div>
-                <div class="evi-row"><div class="k">GPS LOG</div><div class="v">43.1339°N, 70.9264°W · 247 pts</div></div>
-                <div class="evi-row"><div class="k">DURATION</div><div class="v g">11:47 captured</div></div>
-                <div class="evi-row"><div class="k">EXPORT FORMAT</div><div class="v" style="color:var(--red)">Video clips + JSON metadata</div></div>
-              </div>
-              <div class="evi-send">EXPORT MEDIA + METADATA</div>
-            </div>
-
-          </div>
-
-          <div class="phone-dots">
-            <button type="button" class="phone-dot on" data-dot="0" aria-label="Show navigation preview"></button>
-            <button type="button" class="phone-dot" data-dot="1" aria-label="Show Legal Shield preview"></button>
-            <button type="button" class="phone-dot" data-dot="2" aria-label="Show evidence export preview"></button>
-          </div>
-        </div>
-      </div>
-    </div><p class="preview-caption">PRODUCT WALKTHROUGH · ILLUSTRATIVE DATA</p></div></div></section>
+</div><div class="preview-column"><div class="app-preview-shell" id="heroPhone"><img id="appPreview" src="/app-drive.webp" width="390" height="844" alt="Alibi navigation screen with a sample route, GPS speed and recording controls" fetchpriority="high" decoding="async"></div><div class="preview-tabs" role="group" aria-label="App screenshots"><button type="button" data-preview="drive" aria-pressed="true" aria-label="Show navigation preview">Drive</button><button type="button" data-preview="shield" aria-pressed="false" aria-label="Show Legal Shield preview">Shield</button><button type="button" data-preview="vault" aria-pressed="false" aria-label="Show evidence export preview">Vault</button></div><p class="preview-caption">ACTUAL APP SCREENS · SAMPLE DATA</p><p class="preview-description" id="previewDescription">Navigation, GPS context and recording controls.</p></div></div></section>
 <section class="sec sec-dark" id="how"><div class="wrap"><div class="sec-tag">Built for the drive</div><h2 class="sec-h2">Make the record<br>before you need it.</h2><p class="sec-p">Set up while parked. Alibi brings the route, road recording, and your saved evidence into one place.</p><div class="steps">
 <article class="step"><span class="step-n">01 / SET UP</span><h3>Mount. Check. Start.</h3><p>Mount your phone with a clear road view. Run the phone check, allow the permissions you choose, then tap START DASHCAM.</p><a href="/phone-check" class="text-link">Check camera and sound ↗</a></article>
 <article class="step"><span class="step-n">02 / DRIVE</span><h3>Follow your route.</h3><p>Search a destination and use GPS navigation. Recording runs while the app stays active. Road video is saved in separate complete clips.</p></article>
@@ -661,11 +567,10 @@ document.addEventListener('keydown',e=>{if(!menu.classList.contains('on'))return
 const effects=document.getElementById('effectsToggle'),reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;try{paused=localStorage.getItem('alibi_effects_paused')==='1'||paused;}catch{}
 function updateEffects(){if(reduced.matches){paused=true;effects.disabled=true;}document.body.classList.toggle('effects-paused',paused);effects.setAttribute('aria-pressed',String(paused));effects.textContent=reduced.matches?'Reduced motion enabled':paused?'Resume light effects':'Pause light effects';}
 effects.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('alibi_effects_paused',paused?'1':'0');}catch{}updateEffects();});updateEffects();
-const phone=document.getElementById('heroPhone'),slides=[...phone.querySelectorAll('.phone-slide')],dots=[...phone.querySelectorAll('.phone-dot')];let index=0;
-function showSlide(i){index=i;slides.forEach((s,n)=>{s.classList.toggle('on',n===i);s.setAttribute('aria-hidden',String(n!==i));});dots.forEach((d,n)=>{d.classList.toggle('on',n===i);d.setAttribute('aria-pressed',String(n===i));});phone.classList.toggle('shield-mode',i===1);}
-dots.forEach((d,n)=>d.addEventListener('click',()=>showSlide(n)));showSlide(0);
-setInterval(()=>{if(!document.hidden&&!paused&&!phone.contains(document.activeElement))showSlide((index+1)%slides.length);},6000);
-const clock=document.getElementById('phoneClock');function tick(){clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}tick();setInterval(tick,30000);
+const preview=document.getElementById('appPreview'),description=document.getElementById('previewDescription');
+const screens={drive:{alt:'Alibi navigation screen with a sample route, GPS speed and recording controls',text:'Navigation, GPS context and recording controls.'},shield:{alt:'Alibi Legal Shield screen showing recording status, a rights reference and session controls',text:'Recording status, general rights references and AI questions.'},vault:{alt:'Alibi evidence Vault with a saved sample session, file hashes and export buttons',text:'Saved sessions, per-file hashes, media and metadata exports.'}};
+document.querySelectorAll('[data-preview]').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.preview,item=screens[name];preview.src='/app-'+name+'.webp';preview.alt=item.alt;description.textContent=item.text;document.querySelectorAll('[data-preview]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));}));
+
 })();
 </script>
 </body>
