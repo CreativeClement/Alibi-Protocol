@@ -19,7 +19,8 @@
     "pwa"
   ],
   "scripts": {
-    "test": "node recorder-contract.cjs && node api-regression.cjs && node site-regression.cjs && node phone-regression.cjs"
+    "test": "node recorder-contract.cjs && node api-regression.cjs && node site-regression.cjs && node phone-regression.cjs",
+    "test:landing": "node landing-regression.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

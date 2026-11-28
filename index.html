@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Alibi Protocol — Get Paid to Drive. Stay Protected.</title>
+<title>Alibi Protocol — Your Side. On Record.</title>
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alibiprotocol.com/">
-  <meta property="og:title" content="Alibi Protocol — Stop the Lie. Save Your Life.">
-  <meta property="og:description" content="The navigation app that's already recording before the cop says a word. One tap. Evidence vaulted to chain. AI coaches your rights in real time.">
+  <meta property="og:title" content="Alibi Protocol — Your Side. On Record.">
+  <meta property="og:description" content="Navigation, road recording, and Legal Shield. Save your footage and driving context, then export your own backup.">
   <meta property="og:image" content="https://alibiprotocol.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Alibi_Protocol">
-  <meta name="twitter:title" content="Alibi Protocol — Stop the Lie. Save Your Life.">
-  <meta name="twitter:description" content="The navigation app that's already recording before the cop says a word. One tap. Evidence vaulted to chain. AI coaches your rights in real time.">
+  <meta name="twitter:title" content="Alibi Protocol — Your Side. On Record.">
+  <meta name="twitter:description" content="Navigation, road recording, and Legal Shield. Save your footage and driving context, then export your own backup.">
   <meta name="twitter:image" content="https://alibiprotocol.com/og-image.png">
-<meta name="description" content="The navigation app that's already recording before the cop says a word. One tap. Evidence vaulted to chain. AI coaches your rights in real time.">
+<meta name="description" content="Navigation, road recording, and Legal Shield. Save your footage and driving context, then export your own backup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
@@ -27,9 +27,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <meta name="theme-color" content="#020204">
 <style>
 :root{
@@ -448,17 +445,33 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
   footer{padding:40px 20px}
 }
 @keyframes liveGlow{0%,100%{opacity:1;box-shadow:0 0 20px rgba(0,229,255,.6)}50%{opacity:.5;box-shadow:0 0 10px rgba(0,229,255,.2)}}
+
+/* Landing repair: predictable flow, clear controls, and a static light fallback. */
+:root{--t2:#b2bcc9;--t3:#8591a1;--t4:#707b8a}
+html{scroll-padding-top:96px}body{isolation:isolate}main{padding-top:80px}section[id]{scroll-margin-top:80px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+nav{background:rgba(2,2,4,.96);gap:24px}.nav-links{gap:24px}.nav-links a{letter-spacing:1px}.logo-box{flex-shrink:0}.btn-nav{color:#041015!important;white-space:nowrap}.hamburger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.hero-anim-top{height:200px}.mirror-wrap{top:12px}.mirror-mount{height:20px}.rearview-mirror{animation:none}.red-flash{opacity:.8}.blue-flash{opacity:.8}.windshield-rain{position:absolute;height:100%;width:100%}
+.effects-row{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 5%;color:var(--t3);font-size:10px;letter-spacing:1px}.effects-row button{font:inherit;color:var(--t2);background:none;border:1px solid var(--border2);border-radius:20px;padding:10px 14px;cursor:pointer;min-height:40px}
+.hero{padding:36px 5% 80px}.hero-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:60px;max-width:1280px;width:100%;margin:auto}.hero-content{text-align:left;padding:0;min-width:0}.hero-h1{font-size:clamp(48px,6.2vw,88px);line-height:1;letter-spacing:-.055em}.hero-h1 .line-earn{background:linear-gradient(100deg,#00e5ff,#62aaff);background-clip:text;-webkit-background-clip:text}.hero-sub{margin:24px 0 28px;font-size:20px;max-width:620px}.hero-btns{justify-content:flex-start;gap:12px}.btn-earn,.btn-ghost-hero{padding:17px 27px;font-size:13px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:16px}.earn-hero-badge{padding:10px 16px;margin-bottom:26px;animation:none;max-width:100%}.earn-hero-badge span{font-size:10px;letter-spacing:1px}.hero-note{font-size:10px;line-height:1.8;color:var(--t2)}.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:30px 0 22px;margin-top:20px;border-top:1px solid var(--border2)}.hero-facts strong{font:700 11px var(--mono);color:var(--cyan);letter-spacing:1px}.hero-facts span{display:block;color:var(--t2);font-size:12px;line-height:1.5;margin-top:8px}.recording-note{font-size:12px!important;color:var(--t3)!important;line-height:1.7!important;margin-top:18px}.preview-column{min-width:0}.hero-phone-wrap{width:280px;max-width:100%;height:560px;margin:0 auto;transform:none;animation:none;perspective:none}.preview-caption{font:9px var(--mono);color:var(--t3);text-align:center;letter-spacing:1px;margin-top:24px}.phone-slide{padding:20px 15px}.nav-mode{font-size:8px}.phone-dot{border:0;padding:0;cursor:pointer;min-width:10px;min-height:10px}.phone-dots{gap:14px}.shield-title,.evi-title{font-size:23px}.shield-script .txt{font-size:15px}.evi-row .v{font-size:9px}.nav-earn-amt{font-size:17px}.shield-timer-val{font-size:34px}
+.wrap{max-width:1280px}.sec{padding:100px 5%}.sec .wrap{padding:0}.sec-p{max-width:680px;line-height:1.8}.sec-tag{color:var(--cyan)}.steps{margin-top:40px}.step h3{margin:22px 0 14px;font-size:24px}.step p,.body-copy{font-size:16px;color:var(--t2);line-height:1.85}.step-n,.card-kicker{font:700 10px var(--mono);color:var(--cyan);letter-spacing:1.5px}.text-link{display:inline-block;color:var(--cyan);font-size:13px;font-weight:700;margin-top:24px}.feature-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px}.body-copy{margin-top:22px}.capability-card h3{font-size:clamp(28px,3vw,44px);letter-spacing:-1px;line-height:1.15;margin:25px 0}.capability-card ul{padding-left:20px;color:var(--t2);font-size:15px;line-height:2}.file-row{padding:18px 0;border-top:1px solid var(--border2);display:flex;flex-direction:column;gap:8px}.file-row span{font:10px var(--mono);color:var(--cyan)}.file-row strong{font-size:14px;font-weight:500}.faq-wrap{max-width:850px}details{border-bottom:1px solid var(--border2);padding:24px 0}summary{cursor:pointer;font-size:18px;font-weight:600;line-height:1.5}details p{color:var(--t2);line-height:1.8;font-size:15px;max-width:730px;margin-top:16px}details a{color:var(--cyan);text-decoration:underline}.token-note{max-width:850px}.final-cta{text-align:center;background:radial-gradient(ellipse at bottom,rgba(0,229,255,.09),transparent 70%)}.final-cta .hero-btns{justify-content:center;margin-top:30px}.final-cta p{color:var(--t2);line-height:1.7;margin-top:20px}.disc-sec p{font-size:12px;line-height:1.8;color:var(--t3)}
+.effects-paused .police-flash,.effects-paused .ambient-cabin,.effects-paused .windshield-rain,.effects-paused .phone-screen *{animation:none!important}.effects-paused .red-flash,.effects-paused .blue-flash{opacity:.65}.effects-paused .white-flash{opacity:.08}.effects-paused .ambient-cabin{background:linear-gradient(90deg,rgba(255,0,0,.06),rgba(0,100,255,.08))}
+@media(max-width:1100px){.hero-layout{gap:30px}.hero-h1{font-size:clamp(43px,6vw,72px)}}
+@media(max-width:760px){nav{height:72px;padding:0 20px;gap:12px}.logo-box{gap:8px}.logo-text{font-size:19px;letter-spacing:3px}nav .logo-box svg{width:30px;height:38px}nav .btn-nav{padding:12px 16px;font-size:10px;letter-spacing:1px}nav>div:last-child{gap:8px!important}main{padding-top:72px}.hero-anim-top{height:150px}.rearview-mirror{width:280px;height:94px}.mirror-wrap{top:7px}.mirror-mount{height:12px}.effects-row{font-size:8px;padding:0 20px;gap:12px}.effects-row button{font-size:9px}.hero{padding:30px 20px 64px}.hero-layout{grid-template-columns:1fr;gap:50px}.hero-h1{font-size:clamp(43px,10.8vw,72px)}.hero-sub{font-size:17px;line-height:1.7}.hero-content{text-align:left}.hero-btns>*{flex:1;white-space:nowrap;padding:16px 18px}.hero-facts{gap:14px}.hero-facts span{font-size:11px}.hero-facts strong{font-size:10px}.recording-note{font-size:11px!important}.sec{padding:70px 20px}.feature-split{grid-template-columns:1fr;gap:34px}.steps{grid-template-columns:1fr;gap:16px}.glass,.step{padding:28px 24px;border-radius:20px}.sec-h2{font-size:36px}.sec-p{font-size:16px}.mob-overlay{padding:70px 24px 32px;overflow-y:auto;gap:22px}.mob-overlay a{font-size:19px}.mob-overlay .btn-nav{color:#041015!important;padding:16px 28px}.mob-close{top:18px;right:20px}.final-cta .hero-btns{flex-direction:column;max-width:340px;margin:28px auto 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.red-flash,.blue-flash{opacity:.65}.white-flash{opacity:.08}.phone-slide.on{opacity:1}}
+
+.phone-island{width:90px;height:26px;top:12px}.phone-status{padding:18px 17px 0;font-size:10px}.phone-status-signal{display:none}.phone-status-batt{width:20px}.step p{font-family:var(--f)}.effects-row button{font-size:11px}.effects-row button:disabled{opacity:.8;cursor:default}
 </style>
 </head>
 <body>
 <a href="#hero" class="skip-link">Skip to main content</a>
-<canvas id="webgl-container" aria-hidden="true"></canvas>
+
 
 <nav id="nav">
   <div class="logo-box">
     <svg width="40" height="48" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 14px rgba(0,229,255,.4))">
       <path d="M50 4 L94 18 V65 C94 88 50 116 50 116 C50 116 6 88 6 65 V18 L50 4 Z" fill="rgba(10,12,18,.95)" stroke="#00E5FF" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="41" cy="38" r="6" fill="#3366FF"/><circle cx="59" cy="38" r="6" fill="#FF3B30"/>
+      <rect x="27" y="31" width="23" height="12" rx="3" fill="#3366FF"/><rect x="50" y="31" width="23" height="12" rx="3" fill="#FF3B30"/><path d="M26 46h48" stroke="#CBD5E1" stroke-width="2"/>
       <text x="50" y="70" text-anchor="middle" fill="white" font-size="22" font-family="Arial" font-weight="900">ALIBI</text>
       <g transform="translate(50, 92)" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round">
         <circle cx="0" cy="0" r="10"/>
@@ -470,86 +483,27 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
     </svg>
     <div class="logo-text">ALIBI.</div>
   </div>
-  <div class="nav-links">
-    <a href="#earn">Earn $ALIBI</a>
-    <a href="#origin">Our Story</a>
-    <a href="#how">How It Works</a>
-    <a href="#invest">Investors</a>
-    <a href="#token">Token</a>
-    <a href="#roadmap">Roadmap</a>
-    <a href="/app">Open App</a>
-  </div>
+  <div class="nav-links"><a href="#how">How it works</a><a href="#shield">Legal Shield</a><a href="#evidence">Evidence</a><a href="#faq">FAQ</a></div>
   <div style="display:flex;align-items:center;gap:14px">
-    <button class="hamburger" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="hamburger" id="menuBtn" aria-label="Menu" aria-controls="mobMenu" aria-expanded="false" type="button"><span></span><span></span><span></span></button>
     <a href="/app" class="btn-nav">Open App</a>
   </div>
 </nav>
 
-<div class="mob-overlay" id="mobMenu">
-  <button class="mob-close" id="mobClose">&times;</button>
-  <a href="#earn">Earn $ALIBI</a>
-  <a href="#origin">Our Story</a>
-  <a href="#how">How It Works</a>
-  <a href="#invest">Investors</a>
-  <a href="#token">Token</a>
-  <a href="#roadmap">Roadmap</a>
-  <a href="/app">Open App</a>
-  <a href="/app" class="btn-nav" style="margin-top:16px">Open App</a>
-</div>
+<div class="mob-overlay" id="mobMenu" role="dialog" aria-modal="true" aria-label="Navigation menu"><button class="mob-close" id="mobClose" type="button" aria-label="Close menu">&times;</button><a href="#how">How it works</a><a href="#shield">Legal Shield</a><a href="#evidence">Evidence</a><a href="#faq">FAQ</a><a href="/phone-check">Test your phone</a><a href="/app" class="btn-nav">Open App</a></div>
 
 <main id="hero">
-<!-- ════════════════════════════════════════════════════ -->
-<!-- ORIGINAL HERO ANIMATION — UNTOUCHED                 -->
-<!-- ════════════════════════════════════════════════════ -->
-<!-- MIRROR STRIP — fixed height, overflow hidden, nothing escapes -->
-<div class="hero-anim-top">
-  <div class="ambient-cabin"></div>
-  <div class="windshield-rain"></div>
-  <div class="mirror-wrap">
-    <div class="rearview-mirror">
-      <div class="mirror-glass">
-        <div class="police-flash red-flash"></div>
-        <div class="police-flash blue-flash"></div>
-        <div class="police-flash white-flash"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- HERO CONTENT — normal flow below mirror strip -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="earn-hero-badge">
-      <div class="edot"></div>
-      <span>Earn Real Money Just By Driving</span>
-    </div>
-
-    <h1 class="hero-h1 gs-reveal">
-      <span class="line-earn">GET PAID.</span>
-      <span class="line-protect">STAY PROTECTED.</span>
-      <span class="line-sub">Every. Single. Drive.</span>
-    </h1>
-
-    <p class="hero-sub gs-reveal">The only navigation app that <strong style="color:#fff">pays you $ALIBI tokens</strong> to drive your normal route — and activates <strong style="color:#fff">instant legal protection</strong> the moment police pull you over. Already running before anything happens.</p>
-
-    <div class="earn-counter-wrap gs-reveal">
-      <div class="ecw-left">
-        <div class="ecw-label">Earn Per 10 Miles Driven</div>
-        <div class="ecw-val">1 $ALIBI</div>
-      </div>
-      <div class="ecw-right">
-        <div class="ecw-label">Per Legal Shield Stop</div>
-        <div class="ecw-val white">+50 $ALIBI</div>
-      </div>
-    </div>
-
-    <div class="hero-btns gs-reveal">
-      <a href="/app" class="btn-earn">Open the App →</a>
-      <a href="#how" class="btn-ghost-hero">See How It Works</a>
-    </div>
-    <p class="hero-note gs-reveal">Free to use &nbsp;·&nbsp; No wallet required to start &nbsp;·&nbsp; Claim tokens at launch</p>
-
-    <div class="hero-phone-wrap gs-reveal" id="heroPhone">
+<div class="hero-anim-top" aria-hidden="true"><div class="ambient-cabin"></div><div class="windshield-rain"></div><div class="mirror-wrap"><div class="mirror-mount"></div><div class="rearview-mirror"><div class="mirror-glass"><div class="police-flash red-flash"></div><div class="police-flash blue-flash"></div><div class="police-flash white-flash"></div></div></div></div></div>
+<div class="effects-row"><span class="mono">YOUR DRIVE. YOUR RECORD.</span><button type="button" id="effectsToggle" aria-pressed="false">Pause light effects</button></div>
+<section class="hero"><div class="hero-layout"><div class="hero-content">
+<div class="earn-hero-badge"><div class="edot"></div><span>Navigation + driver protection</span></div>
+<h1 class="hero-h1"><span class="line-earn">YOUR SIDE.</span><span class="line-protect">ON RECORD.</span></h1>
+<p class="hero-sub">Navigate your route. Record the road ahead. Keep the footage and driving context that can help you tell your side of the story.</p>
+<div class="hero-btns"><a href="/app" class="btn-earn">Open Alibi <span aria-hidden="true">↗</span></a><a href="/phone-check" class="btn-ghost-hero">Test your phone</a></div>
+<p class="hero-note">No wallet required · You control recording · Export your files</p>
+<div class="hero-facts"><div><strong>ROAD</strong><span>Dashcam + navigation</span></div><div><strong>SHIELD</strong><span>Recording + rights information</span></div><div><strong>VAULT</strong><span>Your media + metadata</span></div></div>
+<p class="recording-note">Keep the app visible and your phone unlocked while recording. Camera and microphone permissions are required for those features.</p>
+</div><div class="preview-column">    <div class="hero-phone-wrap" id="heroPhone">
       <div class="phone-frame">
         <div class="phone-screen">
           <div class="phone-island"></div>
@@ -568,7 +522,7 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
             <!-- SLIDE 1 — NAVIGATE -->
             <div class="phone-slide s-nav on" data-slide="0">
               <div class="nav-topbar">
-                <div class="nav-mode"><span class="nav-live-dot"></span>NAVIGATING · DRIVE-TO-EARN</div>
+                <div class="nav-mode"><span class="nav-live-dot"></span>NAVIGATION PREVIEW</div>
                 <div class="nav-speed">34 <span style="color:var(--t4);font-size:9px">MPH</span></div>
               </div>
               <div class="nav-map">
@@ -577,16 +531,16 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
                 <div class="nav-dot-me"></div>
                 <div class="nav-dot-hazard"></div>
                 <div style="position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:9px;color:rgba(0,255,135,.6);letter-spacing:.1em">ROUTE · 12.4 MI</div>
-                <div style="position:absolute;bottom:10px;right:12px;font-family:var(--mono);font-size:9px;color:rgba(255,51,51,.7);letter-spacing:.1em">⚠ CHECKPOINT REPORTED</div>
+                <div style="position:absolute;bottom:10px;right:12px;font-family:var(--mono);font-size:9px;color:rgba(255,51,51,.7);letter-spacing:.1em">⚠ COMMUNITY REPORT · UNVERIFIED</div>
               </div>
               <div class="nav-earn-card">
                 <div>
-                  <div class="nav-earn-label">EARNED THIS DRIVE</div>
-                  <div class="nav-earn-amt"><span id="earnCounter">+1.24</span> <span style="font-size:11px;color:var(--t3)">$ALIBI</span></div>
+                  <div class="nav-earn-label">ROAD RECORDING</div>
+                  <div class="nav-earn-amt">ON DEVICE</div>
                 </div>
                 <div class="nav-earn-rate">
-                  <div>RATE</div>
-                  <div><span>0.10</span>/mi</div>
+                  <div>CONTROL</div>
+                  <div><span>YOU START IT</span></div>
                 </div>
               </div>
             </div>
@@ -597,24 +551,24 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
                 <div class="shield-alert-dot"></div>
                 <div class="shield-alert-txt">LEGAL SHIELD — ACTIVE</div>
               </div>
-              <div class="shield-title">Traffic stop detected.</div>
-              <div class="shield-sub">Dashcam · audio · GPS all recording</div>
+              <div class="shield-title">Your Shield session.</div>
+              <div class="shield-sub">Road video · optional audio · GPS context</div>
               <div class="shield-rec">
-                <div class="shield-rec-pill"><div class="lbl">VIDEO</div><div class="val">● REC 1080p</div></div>
+                <div class="shield-rec-pill"><div class="lbl">VIDEO</div><div class="val">● VIDEO</div></div>
                 <div class="shield-rec-pill cyan"><div class="lbl">AUDIO</div><div class="val">● LIVE</div></div>
                 <div class="shield-rec-pill cyan"><div class="lbl">GPS</div><div class="val">LOCKED</div></div>
               </div>
               <div class="shield-script">
-                <div class="hdr">SAY THIS — NEW HAMPSHIRE</div>
+                <div class="hdr">GENERAL RIGHTS REFERENCE</div>
                 <div class="txt">"I do not consent to any searches. Am I being detained, or am I free to go?"</div>
               </div>
               <div class="shield-timer-box">
                 <div class="shield-timer-lbl">STOP DURATION</div>
                 <div class="shield-timer-val" id="shieldTimer">04:22</div>
-                <div class="shield-timer-note">Rodriguez v. US limit: ~10–15 min</div>
+                <div class="shield-timer-note">Session time · not a legal time limit</div>
                 <div class="shield-btn-row">
                   <div class="shield-btn rec">● RECORDING</div>
-                  <div class="shield-btn law">CALL LAWYER</div>
+                  <div class="shield-btn law">RIGHTS INFO</div>
                 </div>
               </div>
             </div>
@@ -625,404 +579,53 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
                 <div class="evi-badge-dot"></div>
                 <div class="evi-badge-txt">EVIDENCE PACKAGED</div>
               </div>
-              <div class="evi-title">Sealed. Timestamped. Ready for your attorney.</div>
+              <div class="evi-title">Save the files. Keep your own backup.</div>
               <div class="evi-stack">
-                <div class="evi-row"><div class="k">FILE</div><div class="v">encounter_0422_1024.alibi</div></div>
-                <div class="evi-row"><div class="k">SHA-256 HASH</div><div class="v c">a3f9d1e8c2b74f05a1d9e3b76f2c9ab4</div></div>
+                <div class="evi-row"><div class="k">FILE</div><div class="v">road-clip-001.mp4</div></div>
+                <div class="evi-row"><div class="k">SHA-256 HASH</div><div class="v c">Per-file SHA-256 in export</div></div>
                 <div class="evi-row"><div class="k">GPS LOG</div><div class="v">43.1339°N, 70.9264°W · 247 pts</div></div>
                 <div class="evi-row"><div class="k">DURATION</div><div class="v g">11:47 captured</div></div>
-                <div class="evi-row"><div class="k">VIOLATIONS FLAGGED</div><div class="v" style="color:var(--red)">2 · extended stop, search request</div></div>
+                <div class="evi-row"><div class="k">EXPORT FORMAT</div><div class="v" style="color:var(--red)">Video clips + JSON metadata</div></div>
               </div>
-              <div class="evi-send">SEND TO ATTORNEY →</div>
+              <div class="evi-send">EXPORT MEDIA + METADATA</div>
             </div>
 
           </div>
 
           <div class="phone-dots">
-            <div class="phone-dot on" data-dot="0"></div>
-            <div class="phone-dot" data-dot="1"></div>
-            <div class="phone-dot" data-dot="2"></div>
+            <button type="button" class="phone-dot on" data-dot="0" aria-label="Show navigation preview"></button>
+            <button type="button" class="phone-dot" data-dot="1" aria-label="Show Legal Shield preview"></button>
+            <button type="button" class="phone-dot" data-dot="2" aria-label="Show evidence export preview"></button>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker-bar">
-  <div class="ticker-track">
-    <div class="ticker-item"><div class="tdot g"></div><span class="tlbl">Earn Rate</span><span class="tval">1 $ALIBI / 10 MILES</span></div>
-    <div class="ticker-item"><div class="tdot"></div><span class="tlbl">Token Supply</span><span class="tval">1,000,000,000 FIXED</span></div>
-    <div class="ticker-item"><div class="tdot g"></div><span class="tlbl">Mint Authority</span><span class="tval">PERMANENTLY REVOKED</span></div>
-    <div class="ticker-item"><div class="tdot r"></div><span class="tlbl">US Police Stops / Year</span><span class="tval">50,000,000+</span></div>
-    <div class="ticker-item"><div class="tdot"></div><span class="tlbl">Recording Legal</span><span class="tval">ALL 50 STATES</span></div>
-    <div class="ticker-item"><div class="tdot g"></div><span class="tlbl">Network</span><span class="tval">SOLANA MAINNET</span></div>
-    <div class="ticker-item"><div class="tdot"></div><span class="tlbl">Core App</span><span class="tval">FREE FOREVER</span></div>
-    <div class="ticker-item"><div class="tdot r"></div><span class="tlbl">Stops Turning Violent</span><span class="tval">1 IN 7,000</span></div>
-    <!-- dupe -->
-    <div class="ticker-item"><div class="tdot g"></div><span class="tlbl">Earn Rate</span><span class="tval">1 $ALIBI / 10 MILES</span></div>
-    <div class="ticker-item"><div class="tdot"></div><span class="tlbl">Token Supply</span><span class="tval">1,000,000,000 FIXED</span></div>
-    <div class="ticker-item"><div class="tdot g"></div><span class="tlbl">Mint Authority</span><span class="tval">PERMANENTLY REVOKED</span></div>
-    <div class="ticker-item"><div class="tdot r"></div><span class="tlbl">US Police Stops / Year</span><span class="tval">50,000,000+</span></div>
-    <div class="ticker-item"><div class="tdot"></div><span class="tlbl">Recording Legal</span><span class="tval">ALL 50 STATES</span></div>
-    <div class="ticker-item"><div class="tdot g"></div><span class="tlbl">Network</span><span class="tval">SOLANA MAINNET</span></div>
-    <div class="ticker-item"><div class="tdot"></div><span class="tlbl">Core App</span><span class="tval">FREE FOREVER</span></div>
-    <div class="ticker-item"><div class="tdot r"></div><span class="tlbl">Stops Turning Violent</span><span class="tval">1 IN 7,000</span></div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- EARN BIG SECTION                                     -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="earn-hero-sec" id="earn">
-  <div class="wrap text-center">
-    <div class="sec-tag fu" style="margin:0 auto 32px;display:inline-flex">💰 The Earn Mechanic</div>
-    <span class="earn-big-num fu">GET PAID</span>
-    <span class="earn-big-sub fu">to drive your normal route</span>
-    <p class="fu" style="font-size:clamp(17px,2vw,22px);color:rgba(255,255,255,.6);max-width:700px;margin:0 auto 16px;line-height:1.65;font-family:Georgia,serif">This is the only navigation app on earth that <strong style="color:#fff">pays you real tokens</strong> to do what you're already doing. Open it. Drive. Earn. No gimmick — the earning mechanic is why the app is running when you need it most.</p>
-    <p class="fu" style="font-family:var(--mono);font-size:13px;color:rgba(0,255,135,.6);letter-spacing:.1em;margin-bottom:60px">TOKENS ACCUMULATE NOW · CLAIM AT WALLET LAUNCH · NO SIGN-UP REQUIRED</p>
-
-    <div class="earn-cards">
-      <div class="earn-card fu">
-        <div class="ec-icon">🧭</div>
-        <div class="ec-amount">+0.10</div>
-        <div class="ec-rate">Per mile driven</div>
-        <div class="ec-title">Drive to Earn</div>
-        <div class="ec-desc">Open Alibi like Waze. Get turn-by-turn navigation. Earn <strong style="color:#fff">1 $ALIBI for every 10 miles you drive</strong> — commute, errands, road trip, every mile pays. <span style="color:rgba(255,255,255,.5);font-size:.9em">Cap: 100/day.</span></div>
-      </div>
-      <div class="earn-card fu d1">
-        <div class="ec-icon">🚓</div>
-        <div class="ec-amount">+2.00</div>
-        <div class="ec-rate">Per verified report</div>
-        <div class="ec-title">Report & Earn</div>
-        <div class="ec-desc">Spot a checkpoint, crash, speed trap, or road hazard? Tap to report. <strong style="color:#fff">+2 $ALIBI once corroborated</strong> by another driver within 10 minutes. <span style="color:rgba(255,255,255,.5);font-size:.9em">Cap: 5 verified reports/day. Spam is worth zero.</span></div>
-      </div>
-      <div class="earn-card fu d2">
-        <div class="ec-icon">🛡️</div>
-        <div class="ec-amount">+50.00</div>
-        <div class="ec-rate">Per completed stop</div>
-        <div class="ec-title">Shield & Earn</div>
-        <div class="ec-desc">Legal Shield is the core of Alibi. When you activate and document a real police encounter, you earn <strong style="color:#fff">50 $ALIBI — 500× a mile.</strong> Your first-ever Shield pays <strong style="color:#fff">+500 bonus.</strong> Evidence sent to an attorney pays <strong style="color:#fff">+100 bonus.</strong></div>
-      </div>
-    </div>
-
-    <div class="earn-disclaimer fu">
-      * $ALIBI accumulates locally in your session. Wallet connect and on-chain claim launching in Phase 02.<br>
-      Earn rates are pre-launch estimates. Final rates set at token launch based on network conditions.<br>
-      $ALIBI is a utility token, not an investment. No financial return is guaranteed.
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- MARKET STATS                                         -->
-<!-- ════════════════════════════════════════════════════ -->
-<div style="border-top:1px solid #0D0D0F;border-bottom:1px solid #0D0D0F">
-  <div class="market-row fu">
-    <div class="mstat"><span class="mv">50M+</span><span class="ml">Police stops / year (US)</span></div>
-    <div class="mstat"><span class="mv">$145B</span><span class="ml">Driver safety tech market</span></div>
-    <div class="mstat"><span class="mv">~0%</span><span class="ml">Drivers recording before the stop</span></div>
-    <div class="mstat"><span class="mv">All 50</span><span class="ml">States — recording is legal</span></div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- ORIGIN STORY                                         -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec" id="origin">
-  <div class="wrap">
-    <div class="origin-grid">
-      <div class="origin-quote fu">
-        <blockquote>"I built this because I lived it. I've been pulled over, profiled, and watched people I know have their lives changed forever by a 10-minute encounter they weren't prepared for. This app will save lives, save futures, and hopefully weed out the cops who abuse their badge."</blockquote>
-        <cite>— Timothy Clement, Founder &nbsp;·&nbsp; Concord, NH</cite>
-      </div>
-      <div class="fu d1">
-        <div class="sec-tag">Why This Exists</div>
-        <h2 class="sec-h2" style="margin-bottom:22px;font-size:clamp(28px,4vw,52px)">Built from lived experience.<br>Not a thought experiment.</h2>
-        <p>Police encounters escalate in seconds. Rights get violated in a fog of stress and fear. Most people don't know what to say. Most apps aren't open. Most recordings never happen.</p>
-        <p>Alibi Protocol exists to fix the moment <em>before</em> the moment — keeping protection active in the background while you drive. When a stop happens, you're already covered. And while it runs in the background, you're earning.</p>
-        <p>The earn mechanic isn't decoration. It's the distribution solution. It's why the app is open when you need it.</p>
-        <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
-          <a href="#waitlist" class="btn-earn" style="font-size:13px;padding:14px 28px">Join Waitlist →</a>
-          <a href="#how" class="btn-ghost-hero" style="font-size:13px;padding:14px 28px">How It Works</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- THE PROBLEM                                          -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec sec-dark" id="problem">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:64px" class="fu">
-      <div class="sec-tag" style="display:inline-flex;margin-bottom:16px">The Gap No Competitor Has Solved</div>
-      <h2 class="sec-h2">They all have the same<br><span style="color:var(--red)">fatal flaw.</span></h2>
-      <p class="sec-p" style="margin:16px auto 0;text-align:center">Every existing app requires you to activate it during the encounter — the exact moment you're least capable of doing anything calmly.</p>
-    </div>
-    <div class="comp-grid">
-      <div class="comp-card fu"><div class="cc-name">TurnSignl</div><div class="cc-flaw">Live attorney on-demand — but you have to call it during the stop. $7/month for a service that requires calm thinking under extreme pressure.</div><span class="cc-tag">Requires activation</span></div>
-      <div class="comp-card fu d1"><div class="cc-name">ACLU Mobile Justice</div><div class="cc-flaw">Record and report — but only if you remembered to open the app before or during the encounter. Most people don't.</div><span class="cc-tag">Requires activation</span></div>
-      <div class="comp-card fu d2"><div class="cc-name">Siri Shortcut</div><div class="cc-flaw">Voice-activated workaround. Requires custom setup, muscle memory, and the presence of mind to trigger it while being pulled over.</div><span class="cc-tag">Requires activation</span></div>
-      <div class="comp-card fu d3"><div class="cc-name">Cop Watch Apps</div><div class="cc-flaw">Bystander reporting only. Provides zero protection for the driver themselves — only works if someone else happens to be watching.</div><span class="cc-tag">Requires a bystander</span></div>
-      <div class="comp-card us fu" style="grid-column:span 1"><div class="cc-name" style="color:var(--cyan)">Alibi Protocol</div><div class="cc-flaw" style="color:rgba(255,255,255,.7)">You use it to drive. Drive-to-earn keeps it running. Legal Shield is one tap — and it's ready the second a stop happens. Already running. Already earning.</div><span class="cc-tag">Already running</span></div>
-    </div>
-    <div class="thesis-block fu">
-      <h3>The distribution problem <span>is</span> the product.<br>Drive-to-earn isn't a gimmick —<br>it's why the app is already open when your life depends on it.</h3>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- HOW IT WORKS                                         -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:10px" class="fu">
-      <div class="sec-tag" style="display:inline-flex;margin-bottom:16px">How It Works</div>
-      <h2 class="sec-h2">Three things. All built.<br>All real.</h2>
-    </div>
-    <div class="steps">
-      <div class="step fu">
-        <div class="step-n">01 &nbsp;/&nbsp; Navigate & Earn</div>
-        <div class="step-ico">🧭</div>
-        <h3>Use Alibi like Waze — and get paid for every mile</h3>
-        <p>Real GPS navigation. Real turn-by-turn directions. Real hazard reporting. A genuinely useful daily driver that earns $ALIBI tokens while you drive. You use it because it's valuable — which means it's always open when you need it.</p>
-        <div class="step-bar"></div>
-      </div>
-      <div class="step fu d1">
-        <div class="step-n">02 &nbsp;/&nbsp; Encounter</div>
-        <div class="step-ico">🛡️</div>
-        <h3>One tap activates Legal Shield — recording and rights coaching instantly</h3>
-        <p>Hit Legal Shield and the app starts recording audio immediately. On screen: the exact words to say for your specific situation, backed by real constitutional case law. A live timer tracks your stop duration. Screen goes dark in stealth mode. You earn a bonus token when the stop ends.</p>
-        <div class="step-bar"></div>
-      </div>
-      <div class="step fu d2">
-        <div class="step-n">03 &nbsp;/&nbsp; Evidence</div>
-        <div class="step-ico">🔐</div>
-        <h3>Cryptographic proof, created the moment Shield activates</h3>
-        <p>The app generates a SHA-256 hash from your exact timestamp, GPS coordinates, and the verified $ALIBI contract address — before a word is spoken. This fingerprint proves when and where the recording started, and can't be faked retroactively. Download it instantly from the vault.</p>
-        <div class="step-bar"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- LEGAL SHIELD DETAIL                                  -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec sec-dark" id="shield">
-  <div class="wrap">
-    <div class="shield-grid">
-      <div class="shield-demo fu">
-        <div class="rec-hdr"><div class="rdot"></div><span class="rlabel">RECORDING · SAVING LOCALLY</span></div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.1em;margin-bottom:10px">ALIBI LEGAL SHIELD ACTIVE</div>
-        <div class="stag">SEARCH REQUEST — SUGGESTED RESPONSE</div>
-        <div class="sresponse">"I do not consent to any searches. Am I being detained, or am I free to go?"</div>
-        <div class="lawbox"><p>4th Amendment — right against unreasonable searches<br>Florida v. Royer (1983) — you may ask if you are free to go<br>5th Amendment — right to remain silent</p></div>
-        <div class="timer-row">
-          <div><div style="font-size:10px;color:var(--t3);font-family:var(--mono)">STOP DURATION</div><div style="font-family:var(--mono);font-size:9px;color:var(--t4);margin-top:3px">Rodriguez v. US: ~10–15 min limit</div></div>
-          <div class="timer-val">04:22</div>
-        </div>
-        <div class="hash-box">
-          <div class="hash-lbl">EVIDENCE FINGERPRINT · SHA-256</div>
-          <div class="hash-val">a3f9d1e8c2b74f05a1d9e3b76f2c8a41d0e7f3b9c5a2e8d1f4b7c0a9e3d6f2b8...</div>
-        </div>
-      </div>
-      <div class="fu d1">
-        <div class="sec-tag">Legal Shield</div>
-        <h2 class="sec-h2" style="margin-bottom:20px;font-size:clamp(28px,4vw,50px)">Know exactly what to say.<br>While it records everything.</h2>
-        <p class="sec-p" style="font-size:16px;color:rgba(255,255,255,.6);margin-bottom:14px">The hardest part of a police stop isn't knowing your rights — it's remembering them when your heart is pounding. Alibi puts the exact words on screen, matched to your specific situation.</p>
-        <p class="sec-p" style="font-size:16px;color:rgba(255,255,255,.6);margin-bottom:14px">Every response is backed by real constitutional case law. While you're reading it, the app is capturing every word the officer says.</p>
-        <p class="sec-p" style="font-size:16px;color:rgba(255,255,255,.6)">And when the stop ends — you earn a $ALIBI bonus. Because you just did exactly what this app was built for.</p>
-        <div class="spills" style="margin-top:28px">
-          <div class="spill">4th Amendment</div>
-          <div class="spill">5th Amendment</div>
-          <div class="spill">Rodriguez v. US (2015)</div>
-          <div class="spill">Terry v. Ohio (1968)</div>
-          <div class="spill">Florida v. Royer (1983)</div>
-          <div class="spill">Pennsylvania v. Mimms (1977)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- INVESTOR SECTION                                     -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="invest-sec" id="invest">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:16px" class="fu">
-      <div class="sec-tag" style="display:inline-flex;margin-bottom:20px">Why Invest</div>
-      <h2 class="sec-h2" style="color:#fff;margin-bottom:16px">Three audiences.<br><span style="color:var(--cyan)">One massive opportunity.</span></h2>
-      <p class="sec-p" style="margin:0 auto;text-align:center">Alibi Protocol is positioned at the intersection of civil rights, DePIN infrastructure, and consumer fintech. Every audience has a compelling reason to participate.</p>
-    </div>
-    <div class="invest-grid">
-      <div class="inv-card c1 fu">
-        <div class="inv-audience green"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block"></span>FOR EVERYDAY DRIVERS</div>
-        <h3 class="inv-h3">Get paid to use the app that protects you</h3>
-        <p class="inv-p">50M+ police encounters happen in the US every year. Almost none of them are documented. This app fixes that — and pays you $ALIBI tokens just for driving with it open.</p>
-        <ul class="inv-points">
-          <li>Earn while you commute, zero extra effort</li>
-          <li>Legal Shield activated before a word is spoken</li>
-          <li>Evidence fingerprinted and vault-ready instantly</li>
-          <li>Free to use. Wallet connect coming in Phase 02</li>
-          <li>Early users accumulate the most tokens</li>
-        </ul>
-      </div>
-      <div class="inv-card c2 fu d1">
-        <div class="inv-audience cyan"><span style="width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);display:inline-block"></span>FOR RETAIL INVESTORS</div>
-        <h3 class="inv-h3">Early access to a working product with a real token</h3>
-        <p class="inv-p">The app is live. The token is deployed. Mint authority is permanently revoked — supply is fixed forever. No inflation. No rug mechanics. No fake numbers.</p>
-        <ul class="inv-points">
-          <li>1 billion $ALIBI — fixed forever on-chain</li>
-          <li>Mint authority revoked — verified on Solscan</li>
-          <li>Working app with real GPS and real recording</li>
-          <li>Drive-to-earn creates genuine daily demand</li>
-          <li>Pre-listing — accumulate before exchange listing</li>
-        </ul>
-      </div>
-      <div class="inv-card c3 fu d2">
-        <div class="inv-audience gold"><span style="width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);display:inline-block"></span>FOR INSTITUTIONAL / ANGEL</div>
-        <h3 class="inv-h3">Civil rights infrastructure with a built-in distribution moat</h3>
-        <p class="inv-p">Every competitor requires manual activation. Alibi's drive-to-earn mechanic solves the hardest problem in civic tech: daily active usage before an encounter occurs.</p>
-        <ul class="inv-points">
-          <li>$145B driver safety tech TAM</li>
-          <li>Drive-to-earn = defensible distribution moat</li>
-          <li>DePIN architecture on Solana mainnet</li>
-          <li>Attorney pipeline + mugshot monitoring coming</li>
-          <li>Mission-driven with founder's lived experience</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- What's coming that makes this bigger -->
-    <div style="margin-top:60px;background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:24px;padding:48px" class="fu">
-      <div style="text-align:center;margin-bottom:40px">
-        <div class="sec-tag" style="display:inline-flex;margin-bottom:16px">What's Being Built</div>
-        <h3 style="font-size:clamp(24px,3.5vw,42px);font-weight:900;letter-spacing:-.03em;color:#fff">The product roadmap makes this<br><span style="color:var(--cyan)">significantly larger.</span></h3>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
-        <div style="background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:16px;padding:28px">
-          <div style="font-size:28px;margin-bottom:14px">🔐</div>
-          <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:8px">Cloud Evidence Vault</div>
-          <div style="font-size:13px;color:var(--t2);line-height:1.6;font-family:Georgia,serif">Encrypted cloud backup with immutable on-chain anchoring to Solana. Evidence packages formatted for civil rights attorneys.</div>
-        </div>
-        <div style="background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:16px;padding:28px">
-          <div style="font-size:28px;margin-bottom:14px">⚖️</div>
-          <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:8px">Attorney Pipeline</div>
-          <div style="font-size:13px;color:var(--t2);line-height:1.6;font-family:Georgia,serif">Verified civil rights attorney network. Evidence packages ready for contingency representation. Lawyer referral revenue model.</div>
-        </div>
-        <div style="background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:16px;padding:28px">
-          <div style="font-size:28px;margin-bottom:14px">🗑️</div>
-          <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:8px">Mugshot Removal</div>
-          <div style="font-size:13px;color:var(--t2);line-height:1.6;font-family:Georgia,serif">Automated monitoring and removal of mugshot listings for people who were never convicted. Post-encounter reputation protection.</div>
-        </div>
-        <div style="background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:16px;padding:28px">
-          <div style="font-size:28px;margin-bottom:14px">📊</div>
-          <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:8px">The Truth Map</div>
-          <div style="font-size:13px;color:var(--t2);line-height:1.6;font-family:Georgia,serif">Anonymized, aggregate reporting of encounter patterns. Real data that creates systemic accountability — the kind you can't ignore in court or in Congress.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- TOKEN                                                -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec sec-dark" id="token">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:10px" class="fu">
-      <div class="sec-tag" style="display:inline-flex;margin-bottom:16px">$ALIBI Token</div>
-      <h2 class="sec-h2">Real contract.<br>Fixed supply. No fiction.</h2>
-      <p class="sec-p" style="margin:16px auto 0;text-align:center">Deployed on Solana mainnet. Mint authority permanently revoked on-chain. No inflation possible. No fake treasury. No made-up numbers.</p>
-    </div>
-    <div class="token-card fu">
-      <div class="token-grid">
-        <div class="tstats">
-          <div class="tstat"><span class="tv">1,000,000,000</span><span class="tl">Total Supply — Fixed Forever</span><p class="td">Mint authority permanently revoked. No new tokens can ever be created — including by the founders. Verified on Solscan right now.</p></div>
-          <div class="tstat"><span class="tv">9</span><span class="tl">Decimals · Solana SPL Token</span><p class="td">Standard Solana SPL. Compatible with Phantom, Solflare, and all major Solana wallets.</p></div>
-          <div class="tstat"><span class="tv">None</span><span class="tl">Freeze Authority</span><p class="td">Nobody — including the founders — can ever freeze a wallet holding $ALIBI. Your tokens are fully yours, forever. On-chain. Verifiable. Final.</p></div>
-        </div>
-        <div class="tinfo">
-          <h3>Pre-listing. Earning starts now. Product ships first.</h3>
-          <p>The token is live on Solana mainnet but not yet listed on any exchange. No active trading, no liquidity pool, no public sale. We are building the product <em>before</em> the token trades — because that's how you build something real.</p>
-          <p>Early users are accumulating $ALIBI through drive-to-earn right now. When the wallet feature launches, those balances become claimable on-chain. The people driving with the app today get in at the ground floor.</p>
-          <p>The token has one job before listing: give users a real reason to keep the app running every single day. That's the distribution moat. That's the whole idea.</p>
-          <div class="disc-inline">$ALIBI is a utility token. It is not a security and does not represent equity, profit-sharing, or any investment return. Nothing here is investment advice. Token listing, pricing, and future availability are not guaranteed.</div>
-          <div class="mint-box">
-            <div class="ml">Verified Contract Address · Solana Mainnet</div>
-            <div class="ma">396ypp7wKqVry36RhHcC8dLAxTWTg9juatoRFwnyzzRq</div>
-            <a href="https://solscan.io/token/396ypp7wKqVry36RhHcC8dLAxTWTg9juatoRFwnyzzRq" target="_blank" rel="noopener">View on Solscan ↗</a>
-            <div class="verified" style="font-family:var(--mono);font-size:9px;color:var(--green);margin-top:10px;letter-spacing:.1em;text-transform:uppercase">✓ Mint Authority Revoked · Verified On-Chain</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- ROADMAP                                              -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec" id="roadmap">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:10px" class="fu">
-      <div class="sec-tag" style="display:inline-flex;margin-bottom:16px">Roadmap</div>
-      <h2 class="sec-h2">Honest phases.<br>No vaporware.</h2>
-      <p class="sec-p" style="margin:16px auto 0;text-align:center;max-width:700px">Each phase ships before the next begins. We build the product. Then the wallet claim. Then the attorney pipeline. No promises we can't keep.</p>
-    </div>
-    <div class="rm-items fu">
-      <div class="rmi now"><div class="rp">Phase 01</div><div class="rd"></div><h3>Core App Live</h3><p>Navigation, Legal Shield recording, rolling dashcam buffer, evidence vault, drive-to-earn accumulation, real GPS and turn-by-turn routing.</p><span class="rm-tag live">Live Now</span></div>
-      <div class="rmi"><div class="rp">Phase 02</div><div class="rd"></div><h3>Wallet + Token Claim</h3><p>Phantom wallet connect. Claim earned $ALIBI on-chain. On-chain evidence anchoring. Token goes live on DEX.</p><span class="rm-tag next">Next</span></div>
-      <div class="rmi"><div class="rp">Phase 03</div><div class="rd"></div><h3>Cloud Evidence Vault</h3><p>Encrypted cloud backup of all recordings. Tamper-proof. Shareable evidence packages formatted for civil rights attorneys.</p><span class="rm-tag future">Coming</span></div>
-      <div class="rmi"><div class="rp">Phase 04</div><div class="rd"></div><h3>Attorney Pipeline</h3><p>Verified civil rights attorney network. Evidence formatted for contingency cases. Lawyer referral revenue stream.</p><span class="rm-tag future">Coming</span></div>
-      <div class="rmi"><div class="rp">Phase 05</div><div class="rd"></div><h3>Mugshot + Truth Map</h3><p>Mugshot monitoring and removal tools. Aggregate anonymized encounter data for systemic accountability reporting.</p><span class="rm-tag future">Coming</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════ -->
-<!-- WAITLIST                                             -->
-<!-- ════════════════════════════════════════════════════ -->
-<section class="sec sec-dark" id="waitlist">
-  <div class="wrap">
-    <div class="wl-inner">
-      <div class="sec-tag fu" style="display:inline-flex;margin-bottom:24px">Join the Movement</div>
-      <h2 class="fu">Start earning.<br><span class="g">Drive protected.</span></h2>
-      <p class="wl-sub fu">Get early access to wallet launch, token claim, and every feature as it ships. The people here first earn the most.</p>
-      <form class="wform fu" id="wl-form">
-        <input aria-label="Email address for launch updates" type="email" id="wl-email" placeholder="your@email.com" autocomplete="email" required>
-        <button type="submit" id="wl-btn">Claim My Spot →</button>
-      </form>
-      <div class="wnote fu" id="wl-note" style="font-family:var(--mono);font-size:11px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-top:14px">No spam. Only ship updates. Unsubscribe anytime.</div>
-      <div class="social-row fu" style="display:flex;gap:24px;justify-content:center;margin-top:36px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase">
-        <a href="https://x.com/Alibi_Protocol" target="_blank" rel="noopener" style="color:var(--cyan);transition:color .2s">Twitter / X ↗</a>
-        <a href="https://discord.gg/CXVrwXe3" target="_blank" rel="noopener" style="color:var(--cyan);transition:color .2s">Discord ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+    </div><p class="preview-caption">PRODUCT WALKTHROUGH · ILLUSTRATIVE DATA</p></div></div></section>
+<section class="sec sec-dark" id="how"><div class="wrap"><div class="sec-tag">Built for the drive</div><h2 class="sec-h2">Make the record<br>before you need it.</h2><p class="sec-p">Set up while parked. Alibi brings the route, road recording, and your saved evidence into one place.</p><div class="steps">
+<article class="step"><span class="step-n">01 / SET UP</span><h3>Mount. Check. Start.</h3><p>Mount your phone with a clear road view. Run the phone check, allow the permissions you choose, then tap START DASHCAM.</p><a href="/phone-check" class="text-link">Check camera and sound ↗</a></article>
+<article class="step"><span class="step-n">02 / DRIVE</span><h3>Follow your route.</h3><p>Search a destination and use GPS navigation. Recording runs while the app stays active. Road video is saved in separate complete clips.</p></article>
+<article class="step"><span class="step-n">03 / KEEP</span><h3>Save what matters.</h3><p>Use Shield to preserve a session. Open Vault to download the media and its metadata, then keep a backup outside your browser.</p></article>
+</div></div></section>
+<section class="sec" id="shield"><div class="wrap feature-split"><div><div class="sec-tag">Legal Shield</div><h2 class="sec-h2">Stay calm.<br>Keep a record.</h2><p class="sec-p">A focused session puts recording status, elapsed time, and general rights information in reach.</p><p class="body-copy">AI guidance is available when connected. It is general information, may be inaccurate, and does not replace an attorney. Typed questions are sent to the AI service; your road footage is not sent with them.</p><a href="/app" class="text-link">Open Legal Shield ↗</a></div><div class="glass capability-card"><span class="mono card-kicker">DURING A SESSION</span><h3>A clear view of<br>what is happening.</h3><ul><li>Road video with audio when permission is available</li><li>Visible recording and interruption status</li><li>Session timer and available GPS context</li><li>Rights references and optional AI questions</li></ul><p class="recording-note">You activate Shield. The app does not automatically detect a police stop or guarantee legal protection.</p></div></div></section>
+<section class="sec sec-dark" id="evidence"><div class="wrap feature-split"><div class="glass capability-card"><span class="mono card-kicker">YOUR EVIDENCE VAULT</span><h3>The footage.<br>The context.<br>Your copy.</h3><div class="file-row"><span>MEDIA</span><strong>Complete video / audio clips</strong></div><div class="file-row"><span>PACKAGE</span><strong>JSON metadata + file hashes</strong></div><div class="file-row"><span>RECOVERY</span><strong>Recent completed clips</strong></div></div><div><div class="sec-tag">Evidence you can export</div><h2 class="sec-h2">Keep more than<br>a memory.</h2><p class="sec-p">Save the original files alongside timestamps, available location context, and per-file SHA-256 hashes.</p><p class="body-copy">Files stay in this browser when storage succeeds. Clearing site data can erase them, so download a backup. GPS and motion readings are estimates. Hashes help check file integrity; they do not prove what happened or guarantee admissibility.</p><a href="/app" class="text-link">Open your Vault ↗</a></div></div></section>
+<section class="sec" id="faq"><div class="wrap faq-wrap"><div class="sec-tag">Before you drive</div><h2 class="sec-h2">Know what to expect.</h2>
+<details><summary>Does recording continue with the screen locked?</summary><p>Phone browsers can suspend the camera or microphone during screen lock, calls, or app switching. Keep Alibi visible and your phone unlocked. The app warns about detected interruptions, but a warning cannot prevent every gap.</p></details>
+<details><summary>How do I check it works on my phone?</summary><p>Run the <a href="/phone-check">10-second phone check</a> while parked. Play the saved clip and verify picture and voice. Refresh the page, load the saved test, and play it again. Test the browser you plan to use while driving.</p></details>
+<details><summary>Are road reports shared with other drivers?</summary><p>The current browser app displays reports locally. A verified, shared community alert network is still planned. Do not rely on the current map for complete police, hazard, or camera coverage.</p></details>
+<details><summary>Does Alibi guarantee protection in court?</summary><p>No. Alibi helps you collect and export available records. It does not determine whether a law was broken, provide representation, or guarantee a court outcome. Discuss your records with a qualified attorney.</p></details>
+</div></section>
+<section class="sec sec-dark" id="token"><div class="wrap token-note"><div class="sec-tag">Optional crypto</div><h2 class="sec-h2">Protection comes first.</h2><p class="sec-p">You do not need a wallet or token to navigate, record, or export your files. The browser's session counters are not paid earnings or an on-chain balance. A live token claim service is not available.</p><a class="text-link" href="https://solscan.io/token/396ypp7wKqVry36RhHcC8dLAxTWTg9juatoRFwnyzzRq" target="_blank" rel="noopener noreferrer">View the supplied token address on Solscan ↗</a></div></section>
+<section class="sec final-cta"><div class="wrap"><div class="sec-tag">Ready when you are</div><h2 class="sec-h2">Your road.<br>Your record.</h2><p>Start with a phone check. Then make Alibi part of your drive.</p><div class="hero-btns"><a class="btn-earn" href="/app">Open Alibi ↗</a><a class="btn-ghost-hero" href="/phone-check">Test your phone</a></div></div></section>
 </main>
 
 <!-- DISCLAIMER -->
-<div class="disc-sec">
-  <p style="font-family:Georgia,serif;font-size:12px;color:rgba(255,255,255,.35);line-height:1.7;margin-bottom:12px"><strong style="color:rgba(255,255,255,.55)">⚠ Legal Disclaimer:</strong> Alibi Protocol is a navigation and evidence-recording application. Nothing on this website or within the app constitutes legal advice. AI-generated rights guidance is general information only and does not create an attorney-client relationship. Recording laws vary by state — it is your responsibility to understand the laws in your jurisdiction before recording. The app is provided as-is with no guarantees of accuracy, completeness, or fitness for any purpose. Use at your own risk.</p>
-  <p style="font-family:Georgia,serif;font-size:12px;color:rgba(255,255,255,.35);line-height:1.7">$ALIBI is a utility token deployed on the Solana blockchain. It is not a security, does not represent equity or ownership, and does not entitle holders to any profit-sharing or investment return. This page contains no offer or solicitation to purchase any financial instrument. Token listing, pricing, and availability are not guaranteed. Earn rates shown are estimates and subject to change at token launch.</p>
-</div>
-
+<div class="disc-sec"><p>Alibi provides recording tools and general rights information, not legal advice or emergency assistance. Recording requirements vary by jurisdiction. Use your phone safely, set it up while parked, and retain external copies of important files.</p></div>
 <!-- FOOTER -->
 <footer style="background:var(--s2);padding:56px 5% 36px;border-top:1px solid var(--border);text-align:center">
   <div style="max-width:1400px;margin:0 auto">
     <div class="logo-box" style="justify-content:center;margin-bottom:24px">
       <svg width="36" height="44" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 5px rgba(0,229,255,.4))">
         <path d="M50 4 L94 18 V65 C94 88 50 116 50 116 C50 116 6 88 6 65 V18 L50 4 Z" fill="rgba(10,12,18,.95)" stroke="#00E5FF" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="41" cy="38" r="6" fill="#3366FF"/><circle cx="59" cy="38" r="6" fill="#FF3B30"/>
+        <rect x="27" y="31" width="23" height="12" rx="3" fill="#3366FF"/><rect x="50" y="31" width="23" height="12" rx="3" fill="#FF3B30"/><path d="M26 46h48" stroke="#CBD5E1" stroke-width="2"/>
         <text x="50" y="70" text-anchor="middle" fill="white" font-size="22" font-family="Arial" font-weight="900">ALIBI</text>
         <g transform="translate(50, 92)" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round">
           <circle cx="0" cy="0" r="10"/>
@@ -1049,200 +652,21 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
 </footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-
-  // ─── MOBILE MENU ───
-  var mob = document.getElementById('mobMenu');
-  var menuBtn = document.getElementById('menuBtn');
-  var mobClose = document.getElementById('mobClose');
-  function closeMob(){ if(mob) mob.classList.remove('on'); }
-  if(menuBtn) menuBtn.onclick = function(){ if(mob) mob.classList.add('on'); };
-  if(mobClose) mobClose.onclick = closeMob;
-  if(mob) mob.querySelectorAll('a').forEach(function(a){ a.onclick = closeMob; });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMob(); });
-
-  // ─── FADE-UP OBSERVER ───
-  if('IntersectionObserver' in window){
-  var obs = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('vis'); });
-  }, {threshold:.07, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.fu').forEach(function(el){ obs.observe(el); });
-  }
-
-  // ─── WAITLIST → FORMSPREE ───
-  var wlForm = document.getElementById('wl-form');
-  if(wlForm){
-    wlForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      var em = document.getElementById('wl-email');
-      var n = document.getElementById('wl-note');
-      var btn = document.getElementById('wl-btn');
-      if(!n || !btn) return;
-      if(!em || !em.value || !em.value.includes('@') || !em.value.includes('.')){
-        n.textContent = 'Enter a valid email address.';
-        n.style.color = 'var(--red)';
-        return;
-      }
-      var email = em.value.trim();
-      btn.disabled = true;
-      btn.textContent = 'Submitting…';
-      fetch('https://formspree.io/f/xkopjdeb', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: email, source: 'waitlist-section', referrer: document.referrer || 'direct', page: location.pathname })
-      })
-      .then(function(res){
-        return res.json().then(function(data){ return {ok: res.ok, data: data}; }).catch(function(){ return {ok: res.ok, data: {}}; });
-      })
-      .then(function(result){
-        if(result.ok){
-          n.textContent = "✓ You're on the list. First to know when wallet launch drops.";
-          n.style.color = 'var(--green)';
-          em.value = '';
-          btn.textContent = '✓ On The List';
-          showToast('WAITLIST_CONFIRMED');
-        } else {
-          n.textContent = 'Something went wrong. Try again.';
-          n.style.color = 'var(--red)';
-          btn.disabled = false;
-          btn.textContent = 'Claim My Spot →';
-        }
-      })
-      .catch(function(){
-        n.textContent = 'Network error. Check your connection and retry.';
-        n.style.color = 'var(--red)';
-        btn.disabled = false;
-        btn.textContent = 'Claim My Spot →';
-      });
-    });
-  }
-
-  function showToast(msg){
-    var t = document.createElement('div');
-    t.style.cssText = 'position:fixed;bottom:32px;right:32px;background:rgba(0,255,135,.1);border:1px solid rgba(0,255,135,.4);color:var(--green);padding:18px 32px;border-radius:12px;font-family:var(--mono);font-size:12px;font-weight:800;backdrop-filter:blur(30px);z-index:10000;letter-spacing:2px;text-transform:uppercase;transform:translateY(80px);opacity:0;transition:all .5s cubic-bezier(.16,1,.3,1)';
-    t.textContent = '[ALIBI]: ' + msg;
-    document.body.appendChild(t);
-    setTimeout(function(){ t.style.transform='translateY(0)'; t.style.opacity='1'; }, 10);
-    setTimeout(function(){ t.style.transform='translateY(80px)'; t.style.opacity='0'; setTimeout(function(){ t.remove(); }, 500); }, 4000);
-  }
-
-  // ─── GSAP REVEAL ───
-  if(window.gsap){
-    if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    gsap.from('.gs-reveal', {y:30, duration:.8, ease:'power3.out', stagger:.1});
-  }
-
-  // ─── THREE.JS AMBIENT ───
-  var canvas = document.querySelector('#webgl-container');
-  if(canvas && window.THREE){
-    var scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x020204, 0.001);
-    var camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-    var renderer;
-    try { renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true}); } catch(error) { canvas.style.display="none"; }
-    if(renderer){
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    var isMob = window.innerWidth < 1100;
-    var pCount = isMob ? 600 : 1600;
-    var geo = new THREE.BufferGeometry();
-    var pos = new Float32Array(pCount*3);
-    for(var i=0; i<pCount*3; i++) pos[i] = (Math.random()-.5) * 20;
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    var mat = new THREE.PointsMaterial({color:0x00E5FF, size:.03, transparent:true, opacity:.45, sizeAttenuation:true});
-    var particles = new THREE.Points(geo, mat);
-    scene.add(particles);
-
-    var lMat = new THREE.LineBasicMaterial({color:0x00E5FF, opacity:.025, transparent:true});
-    for(var j=0; j<(isMob?30:80); j++){
-      var lg = new THREE.BufferGeometry();
-      lg.setFromPoints([
-        new THREE.Vector3((Math.random()-.5)*18, (Math.random()-.5)*18, (Math.random()-.5)*18),
-        new THREE.Vector3((Math.random()-.5)*18, (Math.random()-.5)*18, (Math.random()-.5)*18)
-      ]);
-      scene.add(new THREE.Line(lg, lMat));
-    }
-    camera.position.z = 8;
-    var mx = 0, my = 0;
-    document.addEventListener('mousemove', function(e){
-      mx = (e.clientX/window.innerWidth - .5) * .35;
-      my = (e.clientY/window.innerHeight - .5) * .35;
-    });
-    (function loop(){
-      requestAnimationFrame(loop);
-      if(document.hidden) return;
-      particles.rotation.y += .001;
-      particles.rotation.x += .0004;
-      camera.position.x += (mx - camera.position.x) * .04;
-      camera.position.y += (-my - camera.position.y) * .04;
-      renderer.render(scene, camera);
-    })();
-    window.addEventListener('resize', function(){
-      camera.aspect = window.innerWidth/window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  }
-
-    }
-  // ─── HERO PHONE MOCKUP ───
-  (function heroPhone(){
-    var phone = document.getElementById('heroPhone');
-    if(!phone) return;
-
-    var clockEl = document.getElementById('phoneClock');
-    function tickClock(){
-      var d = new Date();
-      var h = d.getHours(), m = d.getMinutes();
-      var hh = ((h+11)%12+1);
-      if(clockEl) clockEl.textContent = hh + ':' + (m<10?'0':'') + m;
-    }
-    tickClock();
-    setInterval(tickClock, 30000);
-
-    var slides = phone.querySelectorAll('.phone-slide');
-    var dots = phone.querySelectorAll('.phone-dot');
-    if(!slides.length) return;
-    var idx = 0;
-    function showSlide(i){
-      slides.forEach(function(s, n){ s.classList.toggle('on', n===i); });
-      dots.forEach(function(d, n){ d.classList.toggle('on', n===i); });
-      if(i===1) phone.classList.add('shield-mode'); else phone.classList.remove('shield-mode');
-    }
-    setInterval(function(){
-      idx = (idx+1) % slides.length;
-      showSlide(idx);
-    }, 4200);
-    dots.forEach(function(d, n){
-      d.addEventListener('click', function(){ idx = n; showSlide(idx); });
-      d.style.cursor = 'pointer';
-    });
-
-    var earnEl = document.getElementById('earnCounter');
-    var earnVal = 1.24;
-    setInterval(function(){
-      if(document.hidden) return;
-      if(slides[0] && slides[0].classList.contains('on') && earnEl){
-        earnVal += 0.01;
-        earnEl.textContent = '+' + earnVal.toFixed(2);
-      }
-    }, 1800);
-
-    var timerEl = document.getElementById('shieldTimer');
-    var tSec = 262;
-    setInterval(function(){
-      if(document.hidden) return;
-      if(slides[1] && slides[1].classList.contains('on') && timerEl){
-        tSec++;
-        var mm = Math.floor(tSec/60), ss = tSec%60;
-        timerEl.textContent = (mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
-        if(tSec > 900) tSec = 262;
-      }
-    }, 1000);
-  })();
-
-});
+(function(){
+const menu=document.getElementById('mobMenu'),open=document.getElementById('menuBtn'),close=document.getElementById('mobClose');let lastFocus;
+function closeMenu(){menu.classList.remove('on');open.setAttribute('aria-expanded','false');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+open.addEventListener('click',()=>{lastFocus=document.activeElement;menu.classList.add('on');open.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';close.focus();});
+close.addEventListener('click',closeMenu);menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(!menu.classList.contains('on'))return;if(e.key==='Escape')closeMenu();if(e.key==='Tab'){const controls=[...menu.querySelectorAll('button,a[href]')],first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+const effects=document.getElementById('effectsToggle'),reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;try{paused=localStorage.getItem('alibi_effects_paused')==='1'||paused;}catch{}
+function updateEffects(){if(reduced.matches){paused=true;effects.disabled=true;}document.body.classList.toggle('effects-paused',paused);effects.setAttribute('aria-pressed',String(paused));effects.textContent=reduced.matches?'Reduced motion enabled':paused?'Resume light effects':'Pause light effects';}
+effects.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('alibi_effects_paused',paused?'1':'0');}catch{}updateEffects();});updateEffects();
+const phone=document.getElementById('heroPhone'),slides=[...phone.querySelectorAll('.phone-slide')],dots=[...phone.querySelectorAll('.phone-dot')];let index=0;
+function showSlide(i){index=i;slides.forEach((s,n)=>{s.classList.toggle('on',n===i);s.setAttribute('aria-hidden',String(n!==i));});dots.forEach((d,n)=>{d.classList.toggle('on',n===i);d.setAttribute('aria-pressed',String(n===i));});phone.classList.toggle('shield-mode',i===1);}
+dots.forEach((d,n)=>d.addEventListener('click',()=>showSlide(n)));showSlide(0);
+setInterval(()=>{if(!document.hidden&&!paused&&!phone.contains(document.activeElement))showSlide((index+1)%slides.length);},6000);
+const clock=document.getElementById('phoneClock');function tick(){clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}tick();setInterval(tick,30000);
+})();
 </script>
 </body>
 </html>
