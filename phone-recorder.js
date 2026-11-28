@@ -35,18 +35,20 @@
       recorder.onerror=()=>{this.running=false;this.onState('interrupted');clearTimeout(this.timer);try{recorder.stop();}catch{settle();}};
       recorder.onstop=()=>{
         clearTimeout(this.timer);
+        if(this.closingRecorder!==recorder && this.running){this.running=false;this.onState('interrupted');}
         const blob=new Blob(parts,{type:recorder.mimeType||parts[0]?.type||'application/octet-stream'});
         this.queue=this.queue.catch(()=>{}).then(async()=>{if(blob.size)await this.onSegment({blob,started,ended:Date.now(),durationMs:Date.now()-started});});
         this.queue.then(settle,error=>{this.onState('storage-error');settle();});
       };
       recorder.start(1000);
-      this.onState('recording');
+      this.onState(this.stream.getTracks().some(t=>t.muted)?'interrupted':'recording');
       this.timer=setTimeout(()=>this.flush(true).catch(()=>this.onState('interrupted')),this.segmentMs);
     }
     async flush(resume=true){
       if(this.flushing){await this.flushing;return;}
       this.flushing=(async()=>{
         clearTimeout(this.timer);
+        this.closingRecorder=this.recorder;
         if(this.recorder && this.recorder.state!=='inactive')this.recorder.stop();
         await this.finished;
         if(resume && this.running)this.begin();

@@ -38,3 +38,5 @@ tests
 
 api-regression.cjs
 phone-regression.cjs
+
+recorder-contract.cjs
