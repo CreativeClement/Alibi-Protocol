@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><title>Alibi · Phone recording check</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090b10;color:#edf4fa;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:28px 20px}a{color:#00e5ff}h1{font-size:32px;line-height:1.1}p{color:#b9c7d5;line-height:1.6}button,.button{display:inline-block;background:#00e5ff;color:#071015;border:0;border-radius:12px;padding:16px;font:700 14px system-ui;cursor:pointer;margin:8px 8px 8px 0}button:disabled{opacity:.5}video{width:100%;background:#111827;border:1px solid #263345;border-radius:14px;margin-top:16px;max-height:360px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101822;border:1px solid #243348;padding:18px;border-radius:14px;font-size:13px}#status{padding:14px;border-left:3px solid #ff3b4b;background:#15131a}label{display:block;line-height:1.5;margin:18px 0}header{font-weight:900;letter-spacing:3px;color:#00e5ff}.note{font-size:13px}input{width:20px;height:20px;vertical-align:middle}</style></head><body><main>
+<header>ALIBI / DEVICE CHECK</header><h1>Trust the recording.<br>Test your phone.</h1><p>Park safely. This test records the rear camera and microphone for 10 seconds, saves a complete clip on this browser, and checks playback. Say “Alibi recording test” so you can check the sound.</p>
+<p class="note">Keep this page visible and the screen unlocked. Camera footage stays on this device. Test both iPhone Safari and Android Chrome. A browser cannot guarantee continued capture after a phone call, screen lock or app switch.</p>
+<button id="start" type="button">START 10-SECOND TEST</button><button id="stop" type="button" disabled>STOP &amp; SAVE</button><button id="restore" type="button">LOAD SAVED TEST</button>
+<div id="status" role="status" aria-live="polite">Ready. Camera and microphone permission will be requested when you start.</div>
+<video id="preview" muted playsinline autoplay hidden></video><video id="playback" controls playsinline hidden></video>
+<label><input id="heard" type="checkbox"> I played the saved clip, saw the road image and heard my test phrase clearly.</label>
+<button id="download" type="button" disabled>DOWNLOAD CLIP</button><button id="report" type="button">DOWNLOAD TEST REPORT</button><button id="ai" type="button">CHECK AI SERVICE</button>
+<pre id="details">No test results yet.</pre><p><a href="/app">← Return to Alibi</a></p><p class="note">A passing test applies to this browser and device at this time. Clearing browser data removes the saved test. Export recordings you need to retain.</p>
+<script src="/evidence-store.js"></script><script src="/phone-recorder.js"></script><script>
+'use strict';
+const el=id=>document.getElementById(id);let recorder,stream,clip,url,timer,finishing=false;
+let result={userAgent:navigator.userAgent,secureContext:isSecureContext,mediaRecorder:typeof MediaRecorder!=='undefined',testedAt:null,storage:false,playback:false};
+const status=text=>{el('status').textContent=text;};const show=()=>{el('details').textContent=JSON.stringify({...result,userConfirmedPictureAndSound:el('heard').checked},null,2);};
+function download(blob,name){const link=document.createElement('a'),u=URL.createObjectURL(blob);link.href=u;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+function playback(blob){clip=blob;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);el('playback').src=url;el('playback').hidden=false;el('download').disabled=false;}
+el('playback').onloadedmetadata=()=>{result.playback=el('playback').videoWidth>0;result.dimensions=[el('playback').videoWidth,el('playback').videoHeight];show();status('Clip saved and video metadata decoded. Press Play and verify picture and sound.');};
+el('playback').onerror=()=>{result.playback=false;show();status('This browser could not play the saved clip. Download the report and clip; this phone has not passed.');};
+async function finish(){
+ if(finishing||!recorder)return;finishing=true;clearTimeout(timer);el('stop').disabled=true;
+ try{await recorder.stop();status('Saved. Loading the completed clip for playback.');}catch(error){result.error=error.message;status('Recording or storage failed: '+error.message);}
+ finally{stream?.getTracks().forEach(t=>t.stop());el('preview').srcObject=null;el('preview').hidden=true;recorder=null;finishing=false;el('start').disabled=false;show();}
+}
+el('start').onclick=async()=>{
+ el('start').disabled=true;el('heard').checked=false;result={...result,testedAt:new Date().toISOString(),storage:false,playback:false,error:null};
+ try{
+   if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined')throw Error('Recording requires a supported browser over HTTPS.');
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:true});
+   result.camera=stream.getVideoTracks()[0]?.getSettings();result.audioTracks=stream.getAudioTracks().length;
+   el('preview').srcObject=stream;el('preview').hidden=false;await el('preview').play();
+   recorder=new AlibiPhoneRecorder(stream,{segmentMs:30000,onState:s=>{result.lastState=s;show();},onSegment:async segment=>{
+     result.mimeType=segment.blob.type;result.bytes=segment.blob.size;result.durationMs=segment.durationMs;
+     const digest=await crypto.subtle.digest('SHA-256',await segment.blob.arrayBuffer());result.sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+     await AlibiEvidence.put('PHONE-SELF-TEST',[{name:'phone-test',blob:segment.blob}]);
+     const stored=await AlibiEvidence.get('PHONE-SELF-TEST');result.storage=stored[0].blob.size===segment.blob.size;playback(stored[0].blob);
+   }});recorder.start();el('stop').disabled=false;status('Recording for 10 seconds. Say your test phrase now.');timer=setTimeout(finish,10000);show();
+ }catch(error){stream?.getTracks().forEach(t=>t.stop());result.error=error.message;el('start').disabled=false;status('Test did not start: '+error.message);show();}
+};
+el('stop').onclick=finish;
+el('restore').onclick=async()=>{try{const saved=await AlibiEvidence.get('PHONE-SELF-TEST');if(!saved?.length)throw Error('No saved test on this browser.');result.storage=true;result.restoredAfterLoad=true;playback(saved[0].blob);show();}catch(error){status(error.message);}};
+el('download').onclick=()=>{if(clip)download(clip,'alibi-phone-test.'+(clip.type.includes('mp4')?'mp4':'webm'));};
+el('report').onclick=()=>download(new Blob([JSON.stringify({...result,userConfirmedPictureAndSound:el('heard').checked},null,2)],{type:'application/json'}),'alibi-phone-test-report.json');
+el('heard').onchange=show;
+el('ai').onclick=async()=>{el('ai').disabled=true;try{const r=await fetch('/api/legal-guidance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:'UNKNOWN',situation:'traffic stop'})});const data=await r.json();result.ai={httpStatus:r.status,generative:!data.fallback&&r.ok,reason:data.reason||data.error||null};status(result.ai.generative?'AI service responded successfully.':'AI unavailable: '+(result.ai.reason||'request failed'));}catch(error){result.ai={error:error.message};status('AI check failed.');}finally{el('ai').disabled=false;show();}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recorder){result.interrupted=true;finish();}});
+window.addEventListener('beforeunload',e=>{if(recorder){e.preventDefault();e.returnValue='';}});
+</script></main></body></html>

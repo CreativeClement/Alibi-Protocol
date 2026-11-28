@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/evidence-store.js"></script>
+<script src="/phone-recorder.js"></script>
 <script>window.L||document.write('<scr'+'ipt src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/scr'+'ipt>')
 // ════════════════════════════════════════════════════════
 // SPLASH SCREEN
@@ -1551,13 +1552,10 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
     <!-- Recording status badge -->
     <div class="rec-badge waiting" id="rec-badge">
       <div class="rec-dot" id="rec-dot"></div>
-      <span class="rec-text" id="rec-text">STARTING ROAD + CABIN + AUDIO...</span>
+      <span class="rec-text" id="rec-text">PREPARING ROAD CAMERA + OPTIONAL AUDIO...</span>
     </div>
 
-    <div class="cab-preview-wrap" id="cab-preview-wrap">
-      <video id="cab-preview" playsinline muted autoplay></video>
-      <div class="cab-preview-label off" id="cab-preview-label">IN-CAB CAMERA</div>
-    </div>
+
 
     <!-- State recording law warning (shown when two-party state detected) -->
     <div class="state-law-bar" id="state-law-bar">
@@ -1586,8 +1584,8 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
       <!-- Detention timer -->
       <div class="timer-row">
         <div>
-          <div style="color:var(--t2);font-size:11px;font-weight:800">DETENTION DURATION</div>
-          <div style="color:var(--t3);font-size:9px;margin-top:3px">Rodriguez v. US: 10–15 min limit</div>
+          <div style="color:var(--t2);font-size:11px;font-weight:800">SESSION DURATION</div>
+          <div style="color:var(--t3);font-size:9px;margin-top:3px">Elapsed recording session time</div>
         </div>
         <div class="timer-val" id="em-timer">00:00</div>
       </div>
@@ -1610,7 +1608,8 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
         <input class="ai-input" id="ai-officer-input" placeholder="What did the officer say? (optional)" maxlength="300" autocomplete="off">
         <button type="button" class="ai-ask-btn" id="ai-ask-btn" onclick="fetchLegalGuidance()">ASK AI ⚖</button>
       </div>
-      <div class="ai-loading" id="ai-loading">⚖ CONSULTING ALIBI AI...</div>
+      <p style="font-size:11px;color:var(--t2);padding:8px 0">Your selected state, scenario and typed text are sent to the AI service when you ask. Do not include names, plate numbers or private details. General information only.</p>
+      <div class="ai-loading" id="ai-loading">⚖ LOADING GENERAL RIGHTS INFORMATION...</div>
       <div class="ai-error" id="ai-error"></div>
       <div class="ai-response" id="ai-response">
         <div class="ai-response-text" id="ai-response-text"></div>
@@ -1851,6 +1850,7 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
       <div class="stat-div"></div>
       <div class="stat-item"><div class="stat-val" id="vault-dur">0m</div><div class="stat-lbl">TOTAL TIME</div></div>
     </div>
+<p style="padding:12px;font-size:12px;color:var(--t2)">Keep Alibi open and your phone unlocked while recording. Export backups before clearing browser data. <a href="/phone-check" style="color:var(--cyan)">Test this phone</a></p><button type="button" class="dl-btn" onclick="recoverRecentMedia().catch(()=>toast('Recovery failed — keep this tab open','error'))">RECOVER RECENT CLIPS</button>
     <div id="vault-list"></div>
   </div>
 </div>
@@ -1917,7 +1917,7 @@ button, .tab-btn, .report-btn, .quick-btn, .stake-option, .ai-chip, .sc-tab {
           <div style="color:var(--green);font-size:16px;flex-shrink:0;margin-top:1px">✓</div>
           <div>
             <div style="color:#fff;font-size:13px;font-weight:700;margin-bottom:2px">Recordings never leave your device</div>
-            <div style="color:var(--t3);font-size:11px;line-height:1.5">Completed Shield media is saved on this browser when storage succeeds. Export a backup: clearing site data removes it. Rolling video fragments may need recovery.</div>
+            <div style="color:var(--t3);font-size:11px;line-height:1.5">Completed Shield media is saved on this browser when storage succeeds. Export a backup: clearing site data removes it. Road footage is stored as separate complete clips. Keep the app visible and your screen unlocked.</div>
           </div>
         </div>
 
@@ -2367,7 +2367,7 @@ let aiSelectedChip = 'traffic stop';
 let aiRequestInFlight = false;
 let wakeLock = null;
 const API_ORIGIN = (typeof location !== 'undefined' && location.origin && location.origin !== 'null') ? location.origin : 'https://alibiprotocol.com';
-const LEGAL_PROXY = API_ORIGIN + '/api/legal-guidance';
+const LEGAL_PROXY = '/api/legal-guidance';
 const FOUNDING_API = API_ORIGIN + '/api/founding-shield';
 const FOUNDING_CAP = 10000;
 
@@ -2777,69 +2777,71 @@ function updateStateUI(abbr){
 // ════════════════════════════════════════════════════════
 // DASHCAM ENGINE — rolling 5-min buffer
 // ════════════════════════════════════════════════════════
-function _attachDashcamRecorder(stream, hasVideo){
-  const vTypes = ['video/mp4','video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','audio/webm','audio/ogg'];
-  dashcamMimeType = vTypes.find(t=>MediaRecorder.isTypeSupported(t)) || '';
-  try{ dashcamRecorder = new MediaRecorder(stream, dashcamMimeType ? {mimeType:dashcamMimeType} : {}); }
-  catch(e){ dashcamRecorder = new MediaRecorder(stream); }
-  if(hasVideo) dashcamRecorder.videoBitsPerSecond = 400000;
-  dashcamRecorder.ondataavailable = e=>{
-    if(!e.data || !e.data.size) return;
-    const chunk = {blob:e.data, ts:Date.now(), gps:loc?{...loc}:null, hasVideo};
-    if(encounterActive){
-      encounterVideoChunks.push(chunk);
-    } else {
-      dashcamChunks.push(chunk);
-      const cutoff = Date.now() - (BUFFER_SECS*1000);
-      while(dashcamChunks.length && dashcamChunks[0].ts < cutoff) dashcamChunks.shift();
-    }
-  };
-  dashcamRecorder.start(1000);
-  dashcamActive = true;
-  dashcamHasVideo = hasVideo;
+let phoneCapture=null, captureFiles=[], dashcamStarting=null, captureGeneration=0, recoveryKeys=[];
+let recordingInterrupted=false;
+function recordingState(state){
+  recordingInterrupted=state==='interrupted';
+  if(state==='storage-error')toast('Storage failed. Keep this tab open and export your recording.','error',10000);
+  if(state==='interrupted'){
+    toast('Recording interrupted. Keep Alibi open with the screen unlocked; check camera permission.','error',10000);
+    document.getElementById('rec-text').textContent='RECORDING INTERRUPTED — CHECK CAMERA';
+  }
+  if(state==='recording')dashcamActive=true;
+  if(state==='stopped')dashcamActive=false;
   updateDcHero();
-  dcBufInterval = setInterval(updateDcHero, 1000);
-  requestWakeLock();
-  startMotionTracking();
+  if(recordingInterrupted){const text=document.getElementById('dc-hud-txt');if(text)text.textContent='REC INTERRUPTED';}
 }
-
-async function startDashcam(){
-  if(dashcamActive) return;
-  if(typeof MediaRecorder==='undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    showCamDeniedModal('NOT_SUPPORTED');
-    return;
-  }
-  // Stage 1: try video + audio
+function recoveryIndex(){try{return JSON.parse(localStorage.getItem('alibi_recording_recovery')||'[]');}catch{return [];}}
+async function keepSegment(segment){
+  const key='BUFFER-'+crypto.randomUUID();
+  const file={name:'road-'+new Date(segment.started).toISOString().replace(/[:.]/g,'-'),blob:segment.blob,started:segment.started,ended:segment.ended,durationMs:segment.durationMs};
   try{
-    dashcamStream = await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24}},
-      audio:true
-    });
-    _attachDashcamRecorder(dashcamStream, true);
-    return;
-  }catch(e1){
-    // Stage 2: video denied — try audio only
-    if(e1.name === 'NotAllowedError' || e1.name === 'PermissionDeniedError'){
-      try{
-        dashcamStream = await navigator.mediaDevices.getUserMedia({audio:true, video:false});
-        _attachDashcamRecorder(dashcamStream, false);
-        toast('📹 Camera denied — audio + GPS recording active','warn',4000);
-        return;
-      }catch(e2){
-        // Both denied
-        showCamDeniedModal('DENIED');
-        return;
-      }
-    }
-    // Other error (overconstrained, hardware, etc) — try audio only
-    try{
-      dashcamStream = await navigator.mediaDevices.getUserMedia({audio:true, video:false});
-      _attachDashcamRecorder(dashcamStream, false);
-      toast('📹 Camera unavailable — audio + GPS recording active','warn',4000);
-    }catch(e3){
-      showCamDeniedModal('DENIED');
+    await AlibiEvidence.put(key,[file]);
+    const index=recoveryIndex();index.push({key,started:segment.started,ended:segment.ended});
+    localStorage.setItem('alibi_recording_recovery',JSON.stringify(index));recoveryKeys.push(key);
+  }catch(error){recordingState('storage-error');}
+  const chunk={...file,ts:segment.ended,hasVideo:segment.blob.type.startsWith('video/'),key};
+  if(encounterActive){encounterVideoChunks.push(chunk);}
+  else{
+    dashcamChunks.push(chunk);
+    const cutoff=Date.now()-BUFFER_SECS*1000;
+    while(dashcamChunks.length && dashcamChunks[0].ts<cutoff){
+      const old=dashcamChunks.shift();
+      try{await AlibiEvidence.remove(old.key);localStorage.setItem('alibi_recording_recovery',JSON.stringify(recoveryIndex().filter(x=>x.key!==old.key)));}catch{}
     }
   }
+  if(encounterActive && encounterVideoChunks.reduce((n,c)=>n+c.blob.size,0)>150*1024*1024){
+    toast('Recording reached its size limit. Saving this incident now.','warn',8000);
+    setTimeout(()=>endEmergency(),0);
+  }
+}
+function _attachDashcamRecorder(stream,hasVideo){
+  dashcamStream=stream;dashcamHasVideo=hasVideo;
+  phoneCapture=new AlibiPhoneRecorder(stream,{onSegment:keepSegment,onState:recordingState});
+  phoneCapture.start();dashcamMimeType=phoneCapture.recorder.mimeType;
+  if(dcBufInterval)clearInterval(dcBufInterval);
+  dcBufInterval=setInterval(updateDcHero,1000);requestWakeLock();startMotionTracking();
+}
+async function startDashcam(){
+  if(dashcamActive && phoneCapture?.running)return;
+  if(dashcamStarting)return dashcamStarting;
+  if(!window.isSecureContext || typeof MediaRecorder==='undefined' || !navigator.mediaDevices?.getUserMedia){showCamDeniedModal('NOT_SUPPORTED');return;}
+  const generation=++captureGeneration;
+  dashcamStarting=(async()=>{
+    let stream;
+    try{
+      try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}},audio:true});}
+      catch(error){
+        // A microphone denial need not disable the road camera.
+        stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+        toast('Road video only — microphone unavailable. No officer audio is being recorded.','warn',8000);
+      }
+      if(generation!==captureGeneration){stream.getTracks().forEach(t=>t.stop());return;}
+      _attachDashcamRecorder(stream,true);
+    }catch(error){if(stream)stream.getTracks().forEach(t=>t.stop());showCamDeniedModal('DENIED');}
+    finally{dashcamStarting=null;}
+  })();
+  return dashcamStarting;
 }
 
 function showCamDeniedModal(reason){
@@ -2859,7 +2861,7 @@ function showCamDeniedModal(reason){
     osBody.textContent = '1. Open the Settings app\n2. Scroll down to Safari\n3. Tap "Camera"\n4. Select "Allow"\n5. Come back and tap Try Again';
   } else if(isIOS){
     osTitle.textContent = 'iOS — HOW TO FIX';
-    osBody.textContent = 'Open this page in Safari for camera access. Chrome on iOS does not support camera recording. Go to Settings → Safari → Camera → Allow.';
+    osBody.textContent = 'Open this page in Safari for camera access. Camera support varies by browser and iOS version. Go to Settings → Safari → Camera → Allow.';
   } else {
     osTitle.textContent = 'ANDROID / DESKTOP — HOW TO FIX';
     osBody.textContent = '1. Tap the 🔒 lock icon in your browser address bar\n2. Tap "Permissions" or "Site Settings"\n3. Set Camera to "Allow"\n4. Tap Try Again below';
@@ -2879,78 +2881,14 @@ function startAudioOnlyMode(){
     .catch(()=> toast('Microphone also denied — GPS tracking only','warn',4000));
 }
 
-function stopDashcam(){
-  if(dcBufInterval){ clearInterval(dcBufInterval); dcBufInterval=null; }
-  if(dashcamRecorder && dashcamRecorder.state!=='inactive') dashcamRecorder.stop();
-  if(dashcamStream) dashcamStream.getTracks().forEach(t=>t.stop());
-  dashcamActive=false; dashcamStream=null; dashcamRecorder=null;
-  dashcamChunks=[]; encounterVideoChunks=[];
-  updateDcHero();
-  releaseWakeLock();
-}
-
-// ── IN-CAB CAMERA (user-facing) — starts when pulled over ──
-async function startInCabCamera(){
-  if(cabActive) return;
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-  try{
-    cabChunks = [];
-    cabStream = await navigator.mediaDevices.getUserMedia({
-      video:{ facingMode:'user', width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:15} },
-      audio:false
-    });
-    const preview = document.getElementById('cab-preview');
-    const label = document.getElementById('cab-preview-label');
-    if(preview){
-      preview.srcObject = cabStream;
-      preview.play().catch(()=>{});
-    }
-    if(label){ label.textContent='IN-CAB LIVE'; label.classList.remove('off'); }
-    const wrap = document.getElementById('cab-preview-wrap');
-    if(wrap) wrap.classList.add('live');
-    const types = ['video/webm;codecs=vp8','video/webm','video/mp4'];
-    cabMimeType = types.find(t=>MediaRecorder.isTypeSupported(t)) || '';
-    try{ cabRecorder = new MediaRecorder(cabStream, cabMimeType ? {mimeType:cabMimeType} : {}); }
-    catch(e){ cabRecorder = new MediaRecorder(cabStream); }
-    cabRecorder.ondataavailable = e=>{ if(e.data && e.data.size) cabChunks.push(e.data); };
-    cabRecorder.start(1000);
-    cabActive = true;
-    const recText = document.getElementById('rec-text');
-    if(recText && !recText.textContent.includes('MIC DENIED')){
-      recText.textContent = 'RECORDING · ROAD + IN-CAB + OFFICER AUDIO';
-    }
-  }catch(e){
-    const wrap = document.getElementById('cab-preview-wrap');
-    if(wrap) wrap.classList.remove('live');
-    toast('In-cab camera unavailable — officer audio and road dashcam still recording','warn',4000);
-  }
-}
-
-function stopInCabCamera(){
-  try{ if(cabRecorder && cabRecorder.state!=='inactive') cabRecorder.stop(); }catch(_){}
-  if(cabStream) cabStream.getTracks().forEach(t=>t.stop());
-  const preview = document.getElementById('cab-preview');
-  if(preview) preview.srcObject = null;
-  const wrap = document.getElementById('cab-preview-wrap');
-  if(wrap) wrap.classList.remove('live');
-  const label = document.getElementById('cab-preview-label');
-  if(label){ label.textContent='IN-CAB CAMERA'; label.classList.add('off'); }
-  cabStream=null; cabRecorder=null; cabActive=false;
-}
-
-function downloadCabFootage(){
-  if(!cabChunks.length) return;
-  try{
-    const ext = (cabMimeType||'').includes('mp4') ? 'mp4' : 'webm';
-    const blob = new Blob(cabChunks, {type:cabMimeType||'video/webm'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'alibi-incab-'+Date.now()+'.'+ext;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url), 60000);
-    toast('🎥 In-cab footage saved to Downloads','success',5000);
-  }catch(_){}
+async function stopDashcam(){
+  if(encounterActive){toast('End the Shield session before stopping the camera.','warn');return;}
+  captureGeneration++;
+  try{if(phoneCapture)await phoneCapture.stop();}catch(error){toast('Recording finalization failed. Keep this tab open.','error',10000);}
+  if(dcBufInterval){clearInterval(dcBufInterval);dcBufInterval=null;}
+  if(dashcamStream)dashcamStream.getTracks().forEach(t=>t.stop());
+  dashcamActive=false;dashcamStream=null;phoneCapture=null;updateDcHero();releaseWakeLock();
+  toast('Dashcam stopped. Recent completed clips can be recovered from Vault.','',6000);
 }
 
 // ── MOTION / TELEMETRY ────────────────────────────────────
@@ -3024,8 +2962,8 @@ function stopMotionTracking(){
 
 function _dcBufLabel(){
   if(!dashcamActive) return '';
-  if(dashcamChunks.length>=2){
-    const s=Math.round((dashcamChunks[dashcamChunks.length-1].ts-dashcamChunks[0].ts)/1000);
+  if(dashcamChunks.length>=1){
+    const s=Math.round(dashcamChunks.reduce((n,c)=>n+(c.durationMs||0),0)/1000);
     return Math.floor(s/60)+':'+(s%60).toString().padStart(2,'0')+' BUFFERED';
   }
   return 'BUFFERING...';
@@ -3048,13 +2986,13 @@ function updateDcHero(){
   if(pillTxt){ pillTxt.textContent=dashcamActive?(_dcBufLabel()||'REC'):'REC OFF'; }
 }
 function toggleDashcam(){
-  if(dashcamActive){ stopDashcam(); toast('Dashcam stopped','warn',2500); updateDcHero(); }
+  if(dashcamActive){ stopDashcam(); }
   else{
     checkRecordingConsent(ok=>{
       if(!ok) return;
       const seen = localStorage.getItem('alibi_mount_guide_seen');
       if(!seen){ showMountGuide(); }
-      else{ startDashcam().then(()=>{ if(dashcamActive){ toast('Dashcam buffering — last 5 min recorded','success',3000); } updateDcHero(); }); }
+      else{ startDashcam().then(()=>{ if(dashcamActive){ toast('Dashcam active — completed clips retained for up to 5 minutes','success',3000); } updateDcHero(); }); }
     });
   }
 }
@@ -3294,204 +3232,68 @@ function updateDailyEarnBar(){
 // ════════════════════════════════════════════════════════
 // EMERGENCY MODE — REAL RECORDING
 // ════════════════════════════════════════════════════════
-let evidenceSaving=false, emergencyGeneration=0;
+let evidenceSaving=false, emergencyGeneration=0, emergencyStarting=false;
 async function startEmergency(){
-  if(evidenceSaving || document.getElementById('em-overlay').classList.contains('active')){toast('Please wait for the current session to finish','warn');return;}
-  const sessionGeneration=++emergencyGeneration;
-  mediaRecorder=null;
+  if(evidenceSaving || emergencyStarting || encounterActive || document.getElementById('em-overlay').classList.contains('active')){toast('Please wait for the current session to finish.','warn');return;}
+  emergencyStarting=true;
+  const generation=++emergencyGeneration;
   document.getElementById('em-overlay').classList.add('active');
-  document.getElementById('em-hash').textContent='RECORDING IN PROGRESS...';
   document.getElementById('em-timer').textContent='00:00';
-  document.getElementById('em-timer').style.color='var(--red)';
-  emTimer=0;
-  audioChunks=[];
-  activeAudioBlob=null;
-  activeAudioURL=null;
-  encounterVideoChunks=[];
-  showScript(0);
-
-  // ── Capture pre-buffer snapshot ──
-  preBufferGPS = [...gpsTrack];
-  preBufferVideoChunks = [...dashcamChunks];
-  preBufferMotion = [...motionTrack];
-  preBufferBrakeEvents = [...brakeEvents];
-  dashcamChunks = []; // clear rolling buffer — encounter now recording
-  encounterActive = true;
-  startInCabCamera().finally(()=>{
-    if(!dashcamActive) startDashcam();
-  });
-
-  // Show pre-buffer info in overlay
-  if(preBufferGPS.length > 0 || preBufferVideoChunks.length > 0){
-    const bufBar = document.getElementById('prebuffer-bar');
-    const bufDetail = document.getElementById('prebuffer-detail');
-    bufBar.style.display = 'block';
-    const gpsSecs = preBufferGPS.length;
-    const vidSecs = preBufferVideoChunks.length;
-    const speeds = preBufferGPS.map(p=>p.speed).filter(s=>s>0);
-    const maxSpd = speeds.length ? Math.max(...speeds).toFixed(1) : '—';
-    const avgSpd = speeds.length ? (speeds.reduce((a,b)=>a+b,0)/speeds.length).toFixed(1) : '—';
-    const peakG = preBufferMotion.length ? Math.max(...preBufferMotion.map(m=>m.gForce)).toFixed(2) : '—';
-    const hardEvents = preBufferBrakeEvents.length;
-    bufDetail.textContent = `GPS: ${gpsSecs}s · Video: ${vidSecs}s · Max: ${maxSpd} mph · Avg: ${avgSpd} mph · Peak G: ${peakG} · Events: ${hardEvents}`;
-  }
-
-  // Show state law warning if applicable
-  if(detectedState) updateStateUI(detectedState);
-
-  // Start detention timer
-  emInterval = setInterval(()=>{
-    emTimer++;
-    const m=Math.floor(emTimer/60).toString().padStart(2,'0');
-    const s=(emTimer%60).toString().padStart(2,'0');
-    document.getElementById('em-timer').textContent=m+':'+s;
-    if(emTimer>600) document.getElementById('em-timer').style.color='var(--red)';
-    if(loc) document.getElementById('em-gps').textContent='📍 '+loc.lat.toFixed(6)+', '+loc.lng.toFixed(6);
-  },1000);
-
-  // ── Recording: use dashcam stream if active, else request audio-only ──
+  document.getElementById('em-hash').textContent='PREPARING RECORDING...';
+  document.getElementById('rec-text').textContent='REQUESTING ROAD CAMERA + OPTIONAL AUDIO';
+  emTimer=0;mediaRecorder=null;activeAudioBlob=null;captureFiles=[];showScript(0);
+  clearInterval(emInterval);
+  const started=Date.now();
+  emInterval=setInterval(()=>{emTimer=Math.floor((Date.now()-started)/1000);document.getElementById('em-timer').textContent=fmtDur(emTimer);},1000);
   try{
-    let recStream;
-    let mimeType;
-    if(dashcamActive && dashcamStream){
-      // Dashcam already running — extract audio track for separate backup + continue video
-      recStream = new MediaStream(dashcamStream.getAudioTracks());
-      mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')
-        ? 'audio/ogg;codecs=opus' : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-      document.getElementById('rec-text').textContent='RECORDING · ROAD DASHCAM + OFFICER AUDIO';
-    } else {
-      // Fallback: audio-only
-      recStream = await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-      mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')
-        ? 'audio/ogg;codecs=opus' : 'audio/webm';
-      document.getElementById('rec-text').textContent='RECORDING · AUDIO CAPTURING';
-    }
-    const badge = document.getElementById('rec-badge');
-    badge.classList.remove('waiting');
-    mediaRecorder = new MediaRecorder(recStream, mimeType ? {mimeType} : {});
-    mimeType=mediaRecorder.mimeType;
-    mediaRecorder.ondataavailable = e => { if(e.data.size>0) audioChunks.push(e.data); };
-    mediaRecorder.onstop = async () => {
-      evidenceSaving=true;
-      try {
-      if(!dashcamActive) recStream.getTracks().forEach(t=>t.stop());
-      if(audioChunks.length){
-        activeAudioBlob = new Blob(audioChunks, {type:mimeType});
-        activeAudioURL = URL.createObjectURL(activeAudioBlob);
-        const hash = await sha256(activeAudioBlob);
-        document.getElementById('em-hash').textContent = hash;
-        await saveToVault(hash, mimeType);
-        // ── AUTO-DOWNLOAD AUDIO EVIDENCE ──────────────────────
-        const audioExt = mimeType.includes('mp4') ? 'm4a' : mimeType.includes('ogg') ? 'ogg' : 'webm';
-        const audioA = document.createElement('a');
-        audioA.href = activeAudioURL;
-        audioA.download = 'alibi-audio-'+Date.now()+'.'+audioExt;
-        document.body.appendChild(audioA);
-        audioA.click();
-        document.body.removeChild(audioA);
-        toast('Audio download requested — check your Downloads','success',5000);
-        // ── AUTO-DOWNLOAD VIDEO BUFFER IF AVAILABLE ───────────
-        const videoExt = (dashcamMimeType||'').includes('mp4') ? 'mp4' : 'webm';
-        if(preBufferVideoChunks.length > 0){
-          const preBlob = new Blob(preBufferVideoChunks.map(c=>c.blob), {type:dashcamMimeType||'video/webm'});
-          const preURL = URL.createObjectURL(preBlob);
-          const preA = document.createElement('a');
-          preA.href = preURL;
-          preA.download = 'alibi-prebuffer-'+Date.now()+'.'+videoExt;
-          document.body.appendChild(preA);
-          preA.click();
-          document.body.removeChild(preA);
-          setTimeout(()=>URL.revokeObjectURL(preURL), 60000);
-          toast('📹 Pre-stop footage saved ('+preBufferVideoChunks.length+'s before stop)','success',5000);
-        }
-        if(encounterVideoChunks.length > 0){
-          const encBlob = new Blob(encounterVideoChunks.map(c=>c.blob), {type:dashcamMimeType||'video/webm'});
-          const encURL = URL.createObjectURL(encBlob);
-          const encA = document.createElement('a');
-          encA.href = encURL;
-          encA.download = 'alibi-encounter-'+Date.now()+'.'+videoExt;
-          document.body.appendChild(encA);
-          encA.click();
-          document.body.removeChild(encA);
-          setTimeout(()=>URL.revokeObjectURL(encURL), 60000);
-          toast('📹 Encounter footage saved to Downloads','success',5000);
-        }
-        // Keep audio URL alive for 10 min for manual re-download from vault
-        setTimeout(()=>{ URL.revokeObjectURL(activeAudioURL); activeAudioURL=null; activeAudioBlob=null; }, 600000);
-        // Trigger Founding Shield modal after first successful evidence save
-        maybeShowFoundingModal();
-      } else {
-        // GPS-only encounter (no audio) — still save to vault
-        await saveToVault(null, 'none');
-        maybeShowFoundingModal();
-      }
-      } catch(error){toast('Evidence save failed. Download the audio now before closing this tab.','error',10000);}
-      finally {evidenceSaving=false;}
-    };
-    mediaRecorder.start(1000);
-    // Show in-session save button once recording is confirmed live
-    const saveBtn = document.getElementById('save-audio-btn');
-    if(saveBtn) saveBtn.style.display = '';
-  }catch(err){
-    const badge = document.getElementById('rec-badge');
-    badge.classList.add('waiting');
-    document.getElementById('rec-text').textContent='MIC DENIED — GPS + TIMER ACTIVE';
-    toast('Microphone denied. GPS speed track and timer still logging.','warn',5000);
-    // Still save GPS-only evidence on end
-  }
+    await startDashcam();
+    if(generation!==emergencyGeneration)return;
+    if(phoneCapture?.running)await phoneCapture.flush(true);
+    if(generation!==emergencyGeneration)return;
+    preBufferGPS=[...gpsTrack];preBufferMotion=[...motionTrack];preBufferBrakeEvents=[...brakeEvents];
+    preBufferVideoChunks=[...dashcamChunks];encounterVideoChunks=[];dashcamChunks=[];encounterActive=true;
+    document.getElementById('em-hash').textContent='SESSION ACTIVE — HASHED WHEN SAVED';
+    const audio=!!dashcamStream?.getAudioTracks().some(t=>t.readyState==='live');
+    document.getElementById('rec-text').textContent=phoneCapture?.running?(audio?'RECORDING · ROAD VIDEO + AUDIO':'RECORDING · ROAD VIDEO ONLY — NO AUDIO'):'CAMERA UNAVAILABLE — TIMER + GPS ONLY';
+    document.getElementById('rec-badge').classList.toggle('waiting',!phoneCapture?.running);
+    document.getElementById('save-audio-btn').style.display=phoneCapture?.running?'':'none';
+  }finally{emergencyStarting=false;}
 }
-
-// Save partial audio snapshot mid-encounter (belt-and-suspenders in case phone dies)
-function saveAudioNow(){
-  if(!audioChunks.length){ toast('No audio captured yet','warn'); return; }
-  try{
-    const mimeType = mediaRecorder ? mediaRecorder.mimeType : 'audio/webm';
-    const partial = new Blob(audioChunks, {type:mimeType});
-    const url = URL.createObjectURL(partial);
-    const ext = mimeType.includes('ogg') ? 'ogg' : 'webm';
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'alibi-audio-partial-'+Date.now()+'.'+ext;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url), 30000);
-    toast('💾 Partial audio saved — '+audioChunks.length+'s recorded so far','success',4000);
-  }catch(e){ toast('Save failed — recording continues','warn'); }
+async function saveAudioNow(){
+  if(!phoneCapture?.running){toast('No active recording.','warn');return;}
+  await phoneCapture.flush(true);
+  toast('Current clip finalized and saved locally. Use Vault to recover or export clips.','success',6000);
 }
-
 async function endEmergency(){
-  emergencyGeneration++;
+  if(evidenceSaving)return;
+  evidenceSaving=true;emergencyGeneration++;
   clearInterval(emInterval);emInterval=null;
-  // Hide in-session save button
-  const saveBtn = document.getElementById('save-audio-btn');
-  if(saveBtn) saveBtn.style.display = 'none';
-  if(mediaRecorder && mediaRecorder.state !== 'inactive'){
-    evidenceSaving=true;
-    mediaRecorder.stop(); // triggers onstop → hash → vault
-    document.getElementById('em-hash').textContent='COMPUTING SHA-256...';
-  }
-  else {
-    evidenceSaving=true;
-    try{await saveToVault(null,'none');}catch(error){toast('Could not save this session. Keep this tab open.','error',8000);}finally{evidenceSaving=false;}
-  }
-  // ── Reset encounter state, resume dashcam rolling buffer ──
-  encounterActive = false;
-  downloadCabFootage();
-  stopInCabCamera();
-  document.getElementById('prebuffer-bar').style.display='none';
-  document.getElementById('em-overlay').classList.remove('active');
-  document.getElementById('stealth-overlay').classList.remove('active');
-  const badge = document.getElementById('rec-badge');
-  badge.classList.add('waiting');
-  document.getElementById('rec-text').textContent='STARTING ROAD + CABIN + AUDIO...';
-  // Resume dashcam buffer if it was active
-  if(dashcamStream && dashcamRecorder && dashcamRecorder.state==='inactive'){
-    dashcamChunks=[];
-    dashcamRecorder.start(1000);
-  }
+  document.getElementById('rec-text').textContent='FINALIZING RECORDING — KEEP THIS TAB OPEN';
+  try{
+    // Wait for camera permissions/startup to settle before releasing anything.
+    if(dashcamStarting)await dashcamStarting;
+    if(phoneCapture?.running)await phoneCapture.flush(true);
+    if(!encounterActive){preBufferGPS=[...gpsTrack];preBufferMotion=[...motionTrack];preBufferBrakeEvents=[...brakeEvents];preBufferVideoChunks=[...dashcamChunks];encounterVideoChunks=[];}
+    encounterActive=false;
+    captureFiles=[...preBufferVideoChunks,...encounterVideoChunks].map(c=>({name:c.name,blob:c.blob,started:c.started,ended:c.ended,durationMs:c.durationMs}));
+    activeAudioBlob=null;
+    await saveToVault(null,captureFiles[0]?.blob.type||'none');
+    encounterActive=false;encounterVideoChunks=[];preBufferVideoChunks=[];captureFiles=[];
+    document.getElementById('em-overlay').classList.remove('active');document.getElementById('stealth-overlay').classList.remove('active');
+    document.getElementById('save-audio-btn').style.display='none';
+    switchTab('vault');
+  }catch(error){toast('Could not save the complete incident. Keep this tab open and recover clips from Vault.','error',10000);}
+  finally{evidenceSaving=false;}
+}
+async function recoverRecentMedia(){
+  const index=recoveryIndex(),files=[];
+  for(const item of index){const saved=await AlibiEvidence.get(item.key);if(saved)files.push(...saved);}
+  if(!files.length){toast('No recoverable clips on this browser.','warn');return;}
+  const id='RECOVERED-'+crypto.randomUUID();
+  await AlibiEvidence.put(id,files);
+  const media=[];for(const f of files)media.push({name:f.name,mimeType:f.blob.type,bytes:f.blob.size,sha256:await sha256(f.blob)});
+  const entries=getVaultEntries();entries.unshift({id,date:new Date(files[0].started).toISOString(),duration:Math.round(files.reduce((n,f)=>n+(f.durationMs||0),0)/1000),state:'UNKNOWN',hash:null,mediaStored:true,media,hasAudio:false,recovered:true});setVaultEntries(entries);renderVault();
+  toast('Recovered clips saved as an incident. Use MEDIA to export each complete clip.','success',7000);
 }
 
 function enterStealth(){
@@ -3558,7 +3360,7 @@ async function saveToVault(hash, mimeType){
     state: detectedState || 'UNKNOWN',
     gps: loc ? {lat:loc.lat,lng:loc.lng} : null,
     preBufferSecs: preBufferGPS.length,
-    preBufferVideoSecs: preBufferVideoChunks.length,
+    preBufferVideoSecs: Math.round(preBufferVideoChunks.reduce((n,c)=>n+(c.durationMs||0),0)/1000),
     maxSpeedMph: Math.round(maxSpeed*10)/10,
     avgSpeedMph: Math.round(avgSpeed*10)/10,
     gpsTrack: preBufferGPS.slice(),       // Retain all available pre-encounter points
@@ -3567,16 +3369,14 @@ async function saveToVault(hash, mimeType){
     brakeEvents: preBufferBrakeEvents,        // all flagged hard-motion events
     motionPoints: preBufferMotion.length,     // total accelerometer points captured
     mimeType: mimeType,
-    hasAudio: !!activeAudioBlob,
+    hasAudio: !!activeAudioBlob || !!dashcamStream?.getAudioTracks().some(t=>t.readyState==='live'),
   };
-  const files=[];
+  const files=captureFiles.slice();
   if(activeAudioBlob) files.push({name:'audio',blob:activeAudioBlob});
-  if(preBufferVideoChunks.length) files.push({name:'prebuffer',blob:new Blob(preBufferVideoChunks.map(c=>c.blob),{type:dashcamMimeType||'video/webm'})});
-  if(encounterVideoChunks.length) files.push({name:'encounter',blob:new Blob(encounterVideoChunks.map(c=>c.blob),{type:dashcamMimeType||'video/webm'})});
   entry.media=[];
   if(files.length){
     try{
-      for(const file of files) entry.media.push({name:file.name,mimeType:file.blob.type,bytes:file.blob.size,sha256:await sha256(file.blob)});
+      for(const file of files) entry.media.push({name:file.name,mimeType:file.blob.type,bytes:file.blob.size,startedAt:file.started?new Date(file.started).toISOString():null,endedAt:file.ended?new Date(file.ended).toISOString():null,durationMs:file.durationMs||null,sha256:await sha256(file.blob)});
       await AlibiEvidence.put(entry.id,files);
       entry.mediaStored=true;
     }catch(error){entry.mediaStored=false;toast('Media storage failed. Keep this tab open and download your recordings.','error',10000);}
@@ -3591,7 +3391,7 @@ function renderVault(){
   const list = document.getElementById('vault-list');
   document.getElementById('vault-count').textContent = entries.length;
 
-  const hashed = entries.filter(e=>/^[A-Fa-f0-9]{64}$/.test(e.hash||'')).length;
+  const hashed = entries.filter(e=>/^[A-Fa-f0-9]{64}$/.test(e.hash||'') || (e.media?.length && e.media.every(f=>/^[A-Fa-f0-9]{64}$/.test(f.sha256||'')))).length;
   document.getElementById('vault-hashed').textContent = entries.length
     ? Math.round(hashed/entries.length*100)+'%' : '0%';
 
@@ -3614,7 +3414,7 @@ function renderVault(){
     const d = new Date(e.date);
     const dateStr = d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
       +' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    const shortHash = /^[A-Fa-f0-9]{64}$/.test(e.hash||'') ? e.hash.slice(0,8)+'...'+e.hash.slice(-8) : 'No verified media hash';
+    const shortHash = /^[A-Fa-f0-9]{64}$/.test(e.hash||'') ? e.hash.slice(0,8)+'...'+e.hash.slice(-8) : (e.media?.length ? 'See per-file hashes in PACKAGE' : 'No verified media hash');
     return `
       <div class="incident-card">
         <div class="incident-header">
@@ -3622,7 +3422,7 @@ function renderVault(){
           <span class="incident-state-badge">${e.state}</span>
         </div>
         <div class="incident-hash" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span>SHA-256: ${shortHash}</span>
+          <span>Primary hash: ${shortHash}</span>
           ${e.solanaTx
             ? '<a href="https://solscan.io/tx/'+e.solanaTx+'" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:9px;font-family:\'JetBrains Mono\',monospace;font-weight:700;text-decoration:none;border:1px solid rgba(0,229,255,.3);border-radius:6px;padding:2px 7px;white-space:nowrap">VIEW ON SOLSCAN &#8599;</a>'
             : '<span style="color:rgba(255,255,255,.2);font-size:9px;font-family:\'JetBrains Mono\',monospace;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2px 7px">HASH SEALED &middot; LOCAL</span>'
@@ -3732,7 +3532,7 @@ function downloadPackage(id){
     audio_available: !!entry.mediaStored && !!entry.hasAudio,
     video_available: !!entry.mediaStored && (entry.media||[]).some(f=>f.mimeType.startsWith('video/')),
     media_manifest: entry.media || [],
-    note_on_media: entry.mediaStored ? 'Use MEDIA in the vault to export the files separately. Browser data can be cleared; retain an external backup. Rolling video fragments may require recovery and are not guaranteed playable.' : 'No persisted media confirmed. This JSON contains metadata only. Check your downloaded recordings.',
+    note_on_media: entry.mediaStored ? 'Use MEDIA in the vault to export the files separately. Browser data can be cleared; retain an external backup. Each file is a separate completed clip. Recording may have gaps during clip rotation, camera interruption, screen locking or browser suspension.' : 'No persisted media confirmed. This JSON contains metadata only. Check your downloaded recordings.',
     generated_by: 'Alibi Protocol v1.0',
     token_contract: '396ypp7wKqVry36RhHcC8dLAxTWTg9juatoRFwnyzzRq',
     legal_disclaimer: 'This evidence package is provided as-is for informational purposes. It is not legal advice. Consult a licensed attorney regarding your specific situation.',
@@ -3885,8 +3685,10 @@ async function fetchLegalGuidance(){
   response.classList.remove('show');
   errorEl.classList.remove('show');
 
+  const aiAbort=new AbortController(),aiTimeout=setTimeout(()=>aiAbort.abort(),15000);
   try {
     const res = await fetch(LEGAL_PROXY, {
+      signal:aiAbort.signal,
       method: 'POST',
       headers: {'Content-Type':'application/json','X-Alibi-Version':'3.0'},
       body: JSON.stringify({
@@ -3903,19 +3705,15 @@ async function fetchLegalGuidance(){
 
     const data = await res.json();
     const guidance = data.guidance || data.content || data.message || JSON.stringify(data);
-    // Render guidance + cited laws
-    let html = '<div style="color:#fff;font-size:14px;line-height:1.75;font-weight:600">'+guidance.replace(/\n/g,'<br>')+'</div>';
-    if(data.citedLaws && data.citedLaws.length){
-      html += '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:5px">';
-      data.citedLaws.forEach(law=>{
-        html += '<span style="background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);border-radius:6px;padding:3px 8px;font-family:var(--mono);font-size:9px;color:rgba(0,229,255,.8)">'+law+'</span>';
-      });
-      html += '</div>';
+    responseText.textContent=guidance;
+    responseText.style.whiteSpace='pre-wrap';
+    const note=document.createElement('p');note.style.cssText='font-size:11px;color:var(--orange);margin-top:12px';
+    note.textContent=data.fallback?'AI unavailable — showing the standard rights reference.':'AI-generated general information. May be inaccurate; not legal advice.';
+    responseText.appendChild(note);
+    for(const source of data.sources||[]){
+      if(source.url!=='https://www.aclu.org/know-your-rights/stopped-by-police')continue;
+      const link=document.createElement('a');link.href=source.url;link.textContent=source.title;link.target='_blank';link.rel='noopener noreferrer';link.style.color='var(--cyan)';responseText.appendChild(link);
     }
-    if(data.fallback){
-      html += '<div style="color:var(--orange);font-size:10px;margin-top:8px;font-family:var(--mono)">⚠ OFFLINE MODE — Standard guidance</div>';
-    }
-    responseText.innerHTML = html;
     response.classList.add('show');
     loading.classList.remove('show');
     // Scroll response into view
@@ -3934,6 +3732,7 @@ async function fetchLegalGuidance(){
   } finally {
     btn.disabled = false;
     aiRequestInFlight = false;
+    clearTimeout(aiTimeout);
   }
 }
 
@@ -3950,6 +3749,8 @@ async function requestWakeLock(){
 function releaseWakeLock(){
   if(wakeLock){ wakeLock.release().catch(()=>{}); wakeLock=null; }
 }
+window.addEventListener('beforeunload',e=>{if(dashcamActive||encounterActive||evidenceSaving){e.preventDefault();e.returnValue='';}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden && dashcamActive)recordingState('interrupted');});
 // Re-acquire wake lock when tab becomes visible (browser may release it on tab switch)
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState==='visible' && dashcamActive && !wakeLock) requestWakeLock();

@@ -1,6 +1,5 @@
 # Product app is alibi.html. Vercel cleanUrls maps app.html → reserved /app (404).
 app.html
-api
 mobile
 Mobile_App
 worker
@@ -36,3 +35,6 @@ Alibi_Protocol_Brand_Guidelines.md
 # Browser regression sources
 site-regression.cjs
 tests
+
+api-regression.cjs
+phone-regression.cjs

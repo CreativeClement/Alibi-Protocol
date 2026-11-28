@@ -19,7 +19,7 @@
     "pwa"
   ],
   "scripts": {
-    "test": "node site-regression.cjs"
+    "test": "node api-regression.cjs && node site-regression.cjs && node phone-regression.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"
