@@ -17,5 +17,11 @@
     "dashcam",
     "evidence",
     "pwa"
-  ]
+  ],
+  "scripts": {
+    "test": "node site-regression.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
 }

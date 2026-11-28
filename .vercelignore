@@ -32,3 +32,7 @@ PROJECT_VISION.md
 Alibi_Protocol_Brand_Guidelines.md
 *.zip
 *.bat
+
+# Browser regression sources
+site-regression.cjs
+tests

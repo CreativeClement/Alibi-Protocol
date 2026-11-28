@@ -270,7 +270,7 @@ nav{position:fixed;top:0;width:100%;height:80px;background:rgba(2,2,4,.8);backdr
 .sec-p{font-size:clamp(16px,1.6vw,20px);color:var(--t2);line-height:1.7;max-width:760px}
 .glass{background:rgba(8,8,12,.8);backdrop-filter:blur(40px);border:1px solid var(--border);border-radius:28px;padding:40px;position:relative;overflow:hidden}
 .glass::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.2}
-.fu{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fu{opacity:1;transform:none}
 .fu.vis{opacity:1;transform:translateY(0)}
 .fu.d1{transition-delay:.1s}.fu.d2{transition-delay:.2s}.fu.d3{transition-delay:.3s}
 
@@ -996,7 +996,7 @@ footer .logo-text{font-size:20px;-webkit-text-fill-color:transparent}
       <h2 class="fu">Start earning.<br><span class="g">Drive protected.</span></h2>
       <p class="wl-sub fu">Get early access to wallet launch, token claim, and every feature as it ships. The people here first earn the most.</p>
       <form class="wform fu" id="wl-form">
-        <input type="email" id="wl-email" placeholder="your@email.com" autocomplete="email" required>
+        <input aria-label="Email address for launch updates" type="email" id="wl-email" placeholder="your@email.com" autocomplete="email" required>
         <button type="submit" id="wl-btn">Claim My Spot →</button>
       </form>
       <div class="wnote fu" id="wl-note" style="font-family:var(--mono);font-size:11px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-top:14px">No spam. Only ship updates. Unsubscribe anytime.</div>
@@ -1062,10 +1062,12 @@ document.addEventListener('DOMContentLoaded', function() {
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMob(); });
 
   // ─── FADE-UP OBSERVER ───
+  if('IntersectionObserver' in window){
   var obs = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('vis'); });
   }, {threshold:.07, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.fu').forEach(function(el){ obs.observe(el); });
+  }
 
   // ─── WAITLIST → FORMSPREE ───
   var wlForm = document.getElementById('wl-form');
@@ -1127,7 +1129,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // ─── GSAP REVEAL ───
   if(window.gsap){
     if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    gsap.from('.gs-reveal', {y:50, opacity:0, duration:1.6, ease:'power3.out', stagger:.18});
+    gsap.from('.gs-reveal', {y:30, duration:.8, ease:'power3.out', stagger:.1});
   }
 
   // ─── THREE.JS AMBIENT ───
@@ -1136,7 +1138,9 @@ document.addEventListener('DOMContentLoaded', function() {
     var scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x020204, 0.001);
     var camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-    var renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true}); } catch(error) { canvas.style.display="none"; }
+    if(renderer){
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -1181,6 +1185,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+    }
   // ─── HERO PHONE MOCKUP ───
   (function heroPhone(){
     var phone = document.getElementById('heroPhone');
